@@ -7,10 +7,16 @@ export function Secao({
   fundo = "var(--bg)",
   maxWidth = 1080,
   topo = false,
+  leitura = false,
+  id,
   children,
 }: {
   fundo?: "var(--bg)" | "var(--bg-alt)";
   maxWidth?: number;
+  /** true = seção de texto corrido: textura de hexágonos bem mais discreta */
+  leitura?: boolean;
+  /** id do bloco interno (permite regras de CSS específicas, ex.: margem no celular) */
+  id?: string;
   /** true = primeira seção da página (mais respiro em cima) */
   topo?: boolean;
   children: React.ReactNode;
@@ -18,10 +24,14 @@ export function Secao({
   return (
     <SectionReveal as="section" data-hex-density="0.05">
       <div
+        id={id}
         style={{
           position: "relative",
           isolation: "isolate",
           background: fundo,
+          ...(leitura
+            ? ({ "--mesh-base": 0.25, "--mesh-hover": 0.4, "--mesh-mobile": 0.2 } as React.CSSProperties)
+            : {}),
           padding: topo
             ? "var(--sp-8) var(--sp-5) var(--sp-6)"
             : "var(--sp-7) var(--sp-5)",

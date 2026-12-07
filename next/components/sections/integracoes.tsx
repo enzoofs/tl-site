@@ -69,15 +69,17 @@ export function Integracoes() {
       style={{
         background: "var(--bg)",
         padding: "var(--sp-7) 0",
-        textAlign: "center",
+        textAlign: "left",
       }}
     >
       <div className="hex-frost-content">
-        <div style={{ padding: "0 var(--sp-4)", marginBottom: "var(--sp-5)" }}>
+        <div className="integ-head" style={{ padding: "0 var(--sp-5)", marginBottom: "var(--sp-5)" }}>
+          <div style={{ maxWidth: 1280, margin: "0 auto" }}>
           <p className="eyebrow">Integrações</p>
           <h2 className="hl-gloock hl-mid">
             Conectamos com o que você já usa.
           </h2>
+          </div>
         </div>
 
         {/* Row 1 — onde: ferramentas que o cliente ja usa */}
@@ -106,9 +108,9 @@ export function Integracoes() {
           #integracoes {
             padding: var(--sp-4) 0 !important;
           }
-          #integracoes .eyebrow,
-          #integracoes .hl-gloock {
-            padding: 0 var(--sp-2);
+          /* mesma margem lateral de 16px das outras seções no celular */
+          .integ-head {
+            padding: 0 var(--sp-2) !important;
           }
           .integ-pill {
             padding: 8px 14px !important;

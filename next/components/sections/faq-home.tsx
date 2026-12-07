@@ -33,7 +33,7 @@ const PERGUNTAS = [
 
 export function FaqHome() {
   return (
-    <Secao fundo="var(--bg-alt)" maxWidth={760}>
+    <Secao id="faq" fundo="var(--bg-alt)" maxWidth={1280} leitura>
       <JsonLd
         dados={{
           "@context": "https://schema.org",
@@ -49,6 +49,8 @@ export function FaqHome() {
       <h2 className="hl-gloock hl-mid" style={{ marginBottom: "var(--sp-3)" }}>
         O que mais perguntam.
       </h2>
+      {/* Coluna de leitura de 760px, alinhada à esquerda no mesmo eixo do título */}
+      <div style={{ maxWidth: 760 }}>
       {PERGUNTAS.map((q) => (
         <div key={q.p} style={{ marginBottom: "var(--sp-3)" }}>
           <h3
@@ -77,6 +79,7 @@ export function FaqHome() {
           Ver as soluções →
         </Link>
       </p>
+      </div>
     </Secao>
   );
 }

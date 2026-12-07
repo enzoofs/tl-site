@@ -68,6 +68,8 @@ interface HexMeshProps {
   showPulse?: boolean;
 }
 
+/** false = hexágonos não reagem ao cursor (modo calmo) */
+const INTERATIVO = false;
 const INTERACT_RADIUS = 140;
 const INTERACT_BOOST = 0.14;
 const INTERACT_FILL_LIGHT = "rgb(43, 37, 32)";
@@ -185,10 +187,9 @@ export default function HexMesh({
     const section = wrap.parentElement;
     if (!section) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reducedMotion) return;
+    /* Modo calmo: a reação dos hexágonos ao cursor fica desligada para todos
+       (teste com prefers-reduced-motion mostrou que o site fica mais tranquilo). */
+    if (!INTERATIVO) return;
 
     /* Touch devices nao tem cursor — listener seria puro overhead */
     const coarsePointer = window.matchMedia("(pointer: coarse)").matches;

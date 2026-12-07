@@ -3,50 +3,10 @@
 import { useState, type ReactNode } from "react";
 
 /* ==========================================================================
-   Liquid glass: superficie de vidro com 5 camadas sobrepostas — backdrop
-   blur, tint escuro, shimmer distortido com feTurbulence+feDisplacementMap,
-   outer face shadow, inner edge highlight. Hover troca os highlights pra
-   tons dourados. Compartilhado entre secoes Operacoes e Metodo.
+   Cartao de vidro escuro: backdrop blur, tint quase opaco, sombra externa e
+   contorno de 1px. Hover troca o contorno pra dourado. Sem gradiente nem
+   distorcao (filosofia Codex Operandi). Compartilhado entre Operacoes e Metodo.
    ========================================================================== */
-
-export function LiquidGlassFilter() {
-  return (
-    <svg
-      aria-hidden="true"
-      style={{
-        position: "absolute",
-        width: 0,
-        height: 0,
-        pointerEvents: "none",
-      }}
-    >
-      <defs>
-        <filter
-          id="liquid-glass-distort"
-          x="-20%"
-          y="-20%"
-          width="140%"
-          height="140%"
-          filterUnits="objectBoundingBox"
-        >
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.012 0.02"
-            numOctaves={2}
-            result="turb"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="turb"
-            scale="40"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-      </defs>
-    </svg>
-  );
-}
 
 interface LiquidGlassCardProps {
   children: ReactNode;
@@ -65,12 +25,12 @@ export function LiquidGlassCard({
   const [hovered, setHovered] = useState(false);
 
   const edgeShadow = hovered
-    ? "inset 3px 3px 3px 0 rgba(224, 176, 58, 0.55), inset -3px -3px 3px 0 rgba(224, 176, 58, 0.55)"
-    : "inset 3px 3px 3px 0 rgba(255, 255, 255, 0.45), inset -3px -3px 3px 0 rgba(255, 255, 255, 0.45)";
+    ? "inset 0 0 0 1px rgba(224, 176, 58, 0.6)"
+    : "inset 0 0 0 1px rgba(239, 233, 218, 0.16)";
 
   const faceShadow = hovered
-    ? "0 6px 8px rgba(0, 0, 0, 0.22), 0 0 16px rgba(0, 0, 0, 0.1), 0 0 48px rgba(224, 176, 58, 0.28)"
-    : "0 4px 4px rgba(0, 0, 0, 0.15), 0 0 12px rgba(0, 0, 0, 0.08), 0 0 32px rgba(255, 255, 255, 0.15)";
+    ? "0 2px 4px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.16), 0 0 24px rgba(224, 176, 58, 0.18)"
+    : "0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.12)";
 
   const setHover = (v: boolean) => {
     setHovered(v);
@@ -86,6 +46,7 @@ export function LiquidGlassCard({
         position: "relative",
         zIndex: 1,
         minHeight,
+        height: "100%",
         padding: "var(--sp-4)",
         cursor: "default",
         transition: "transform 0.4s var(--ease)",
@@ -111,25 +72,9 @@ export function LiquidGlassCard({
           inset: 0,
           zIndex: 1,
           background: hovered
-            ? "rgba(43, 37, 32, 0.78)"
-            : "rgba(43, 37, 32, 0.85)",
+            ? "rgba(43, 37, 32, 0.94)"
+            : "rgba(43, 37, 32, 0.97)",
           transition: "background 0.4s var(--ease)",
-        }}
-      />
-      {/* Liquid shimmer — subtle SVG displacement, kept off the backdrop layer
-          so the blur survives (filters on backdrop-filter elements kill it). */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 2,
-          background:
-            "linear-gradient(135deg, rgba(239, 233, 218, 0.10) 0%, rgba(239, 233, 218, 0) 45%, rgba(224, 176, 58, 0.08) 100%)",
-          filter: "url(#liquid-glass-distort)",
-          mixBlendMode: "screen",
-          opacity: hovered ? 1 : 0.75,
-          transition: "opacity 0.4s var(--ease)",
         }}
       />
       {/* Face — outer shadow + golden glow on hover */}

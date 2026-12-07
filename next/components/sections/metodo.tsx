@@ -3,10 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import HexMesh from "@/components/ui/hex-mesh";
-import {
-  LiquidGlassCard,
-  LiquidGlassFilter,
-} from "@/components/ui/liquid-glass-card";
+import { LiquidGlassCard } from "@/components/ui/liquid-glass-card";
 
 const ease = [0.22, 0.61, 0.36, 1] as const;
 
@@ -49,6 +46,7 @@ function PhaseCard({
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
       transition={{ duration: 0.7, delay: index * 0.15, ease }}
+      style={{ height: "100%" }} // cartões da mesma linha com a mesma altura
     >
       <LiquidGlassCard minHeight={260}>
         <p
@@ -102,7 +100,6 @@ export function Metodo() {
       }}
     >
       <HexMesh variant="light" density={0.06} showPath={false} showPulse={false} />
-      <LiquidGlassFilter />
       <div style={{ position: "relative", zIndex: 1, maxWidth: 1280, margin: "0 auto" }}>
         <p className="eyebrow">Como trabalhamos</p>
         <h2 className="hl-gloock">Do mapeamento à operação.</h2>

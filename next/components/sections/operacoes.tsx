@@ -2,10 +2,7 @@
 
 import { useState } from "react";
 import HexMesh from "@/components/ui/hex-mesh";
-import {
-  LiquidGlassCard,
-  LiquidGlassFilter,
-} from "@/components/ui/liquid-glass-card";
+import { LiquidGlassCard } from "@/components/ui/liquid-glass-card";
 
 /* ------------------------------------------------------------------ */
 /* SVG glyph icons (56x56) for each operation                        */
@@ -13,11 +10,12 @@ import {
 
 const DUR = "2s";
 
+// Ícone sempre desenhado por inteiro (antes ficava invisível até o hover e
+// deixava um buraco no topo do cartão); o hover só realça.
 function dash(hovered: boolean) {
   return {
-    strokeDasharray: 200,
-    strokeDashoffset: hovered ? 0 : 200,
-    transition: `stroke-dashoffset ${DUR} var(--ease)`,
+    opacity: hovered ? 1 : 0.7,
+    transition: `opacity ${DUR} var(--ease)`,
   };
 }
 
@@ -134,7 +132,6 @@ export function Operacoes() {
       }}
     >
       <HexMesh variant="dark" />
-      <LiquidGlassFilter />
       <div style={{ position: "relative", maxWidth: 1280, margin: "0 auto" }}>
         <p className="eyebrow eyebrow-gold">O que fazemos</p>
         <h2 className="hl-gloock hl-paper">Duas frentes, um objetivo.</h2>

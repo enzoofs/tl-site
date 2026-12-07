@@ -28,7 +28,7 @@ export function Hero() {
         style={{
           position: "relative",
           zIndex: 1,
-          maxWidth: 920,
+          maxWidth: 1280, // mesmo eixo das demais seções (margem esquerda única)
           margin: "0 auto",
           width: "100%",
         }}

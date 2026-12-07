@@ -30,7 +30,9 @@ export default function TextReveal({
 
   return (
     <Tag className={className} aria-label={children}>
-      <span ref={ref} style={{ display: "contents" }}>
+      {/* display: contents não tem caixa de layout; com ele o useInView não disparou
+          no Chrome (verificado em headless) e o texto ficava invisível. inline tem caixa. */}
+      <span ref={ref} style={{ display: "inline" }}>
         {chars.map((char, i) => (
           <motion.span
             key={`${i}-${char}`}
@@ -46,8 +48,8 @@ export default function TextReveal({
                 : { opacity: 0, y: "40%", filter: "blur(12px)" }
             }
             transition={{
-              duration: 0.5,
-              delay: i * 0.04,
+              duration: 0.4,
+              delay: i * 0.012, // antes 0.04 (frase de 77 letras levava ~3,6s; agora ~1,3s)
               ease: [0.22, 0.61, 0.36, 1],
             }}
           >
