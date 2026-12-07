@@ -773,9 +773,10 @@ export default function HexPath() {
     );
     const docW = document.documentElement.clientWidth;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    /* Modo calmo: sempre a versão estática (hexágonos dourados acesos, sem o
+       pulso viajando pela página). Para voltar o pulso, trocar por
+       window.matchMedia("(prefers-reduced-motion: reduce)").matches */
+    const reducedMotion = true;
 
     const result = buildPathSVG({
       docW,

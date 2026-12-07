@@ -66,7 +66,6 @@ export function SolucaoPage({ slug }: { slug: string }) {
         <p
           style={{
             fontFamily: "var(--font-italic)",
-            fontStyle: "italic",
             fontSize: "clamp(20px, 2.2vw, 26px)",
             lineHeight: 1.4,
             color: "var(--fg-soft)",

@@ -109,7 +109,6 @@ export function Footer() {
         }
         .footer-tagline {
           font-family: var(--font-italic);
-          font-style: italic;
           font-size: 13px;
           color: var(--paper);
           opacity: 0.5;
