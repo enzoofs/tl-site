@@ -8,56 +8,69 @@ export const alt = "TimeLabs — consultoria de IA e software sob encomenda";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PAPER = "#EFE9DA";
-const INK = "#2B2520";
-const MERCURY = "#E0B03A";
+// Imagem de compartilhamento (WhatsApp, LinkedIn etc.) no visual B:
+// papel claro, Bricolage pesada e condensada, faixa de azulejo à direita.
+const PAPEL = "#FAF8F2";
+const PAPEL_LINHA = "#EFE9DA";
+const TINTA = "#2B2520";
+const TINTA_SUAVE = "#6B6258";
+const MEL = "#E0B03A";
+const MEL_ESCURO = "#8A5F0A";
 
-/* Mesma logica do hex-mesh do site: grade pointy-top, alguns hexes
-   "shaded" sutilmente. Hash deterministico pra build reproduzivel.
-   Densidade baixa (12%) pra nao competir com o texto. */
-const HEX_R = 38;
-const HEX_W = Math.sqrt(3) * HEX_R;
-const ROW_H = HEX_R * 1.5;
-const SHADE_DENSITY = 0.12;
+// Faixa de azulejo: mesmo desenho de components/direcoes/azulejo.tsx,
+// desenhado ladrilho por ladrilho (sem <pattern>, mais seguro no gerador).
+const FAIXA_X = 840;
+const LADO = 90;
 
-function hexPoints(cx: number, cy: number, r: number): string {
-  const pts: string[] = [];
-  for (let i = 0; i < 6; i++) {
-    const angle = (Math.PI / 3) * i + Math.PI / 6;
-    pts.push(`${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`);
-  }
-  return pts.join(" ");
+function Ladrilho({ x, y }: { x: number; y: number }) {
+  const t = LADO;
+  const m = t / 2;
+  const traco = t / 24;
+  return (
+    <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+      <path d={`M0 ${m} Q${m / 2} ${m / 2} ${m} ${m} T${t} ${m}`} stroke={PAPEL_LINHA} strokeWidth={traco} fill="none" />
+      <path d={`M${m} 0 Q${m / 2} ${m / 2} ${m} ${m} T${m} ${t}`} stroke={PAPEL_LINHA} strokeWidth={traco} fill="none" />
+      <circle cx={m} cy={m} r={t / 12} fill={PAPEL_LINHA} />
+      {[
+        [0, 0],
+        [t, 0],
+        [0, t],
+        [t, t],
+      ].map(([cx, cy]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={t / 7.2} fill={PAPEL_LINHA} />
+      ))}
+    </g>
+  );
 }
 
-function cellHash(c: number, r: number): number {
-  const h = ((c * 73856093) ^ (r * 19349663)) >>> 0;
-  return (h % 1000) / 1000;
-}
-
-function buildHexes() {
-  const cols = Math.ceil(size.width / HEX_W) + 1;
-  const rows = Math.ceil(size.height / ROW_H) + 1;
-  const nodes: { points: string; shaded: boolean; key: string }[] = [];
-  for (let row = -1; row <= rows; row++) {
-    for (let col = -1; col <= cols; col++) {
-      const xOffset = row % 2 === 0 ? 0 : HEX_W / 2;
-      const cx = col * HEX_W + xOffset;
-      const cy = row * ROW_H;
-      const shaded = cellHash(col, row) < SHADE_DENSITY;
-      nodes.push({ points: hexPoints(cx, cy, HEX_R), shaded, key: `${col}-${row}` });
+function FaixaAzulejo() {
+  const largura = size.width - FAIXA_X;
+  const ladrilhos = [];
+  for (let y = 0; y < size.height; y += LADO) {
+    for (let x = 0; x < largura; x += LADO) {
+      // chamada direta: o gerador não resolve componentes dentro do <svg>
+      ladrilhos.push(Ladrilho({ x, y }));
     }
   }
-  return nodes;
+  return (
+    <svg
+      width={largura}
+      height={size.height}
+      viewBox={`0 0 ${largura} ${size.height}`}
+      style={{ position: "absolute", top: 0, left: FAIXA_X }}
+    >
+      <rect width={largura} height={size.height} fill={TINTA} />
+      {ladrilhos}
+    </svg>
+  );
 }
 
 export default async function Image() {
-  const fontsDir = join(process.cwd(), "fonts");
-  const [fontData, italicData] = await Promise.all([
-    readFile(join(fontsDir, "Gloock-Regular.ttf")),
-    readFile(join(fontsDir, "InstrumentSerif-Italic.ttf")),
+  const pastaFontes = join(process.cwd(), "fonts");
+  const [pesada, media] = await Promise.all([
+    readFile(join(pastaFontes, "BricolageGrotesque-ExtraBold-Condensed.woff")),
+    readFile(join(pastaFontes, "BricolageGrotesque-Medium.woff")),
   ]);
-
-  const hexes = buildHexes();
 
   return new ImageResponse(
     (
@@ -65,138 +78,72 @@ export default async function Image() {
         style={{
           width: "100%",
           height: "100%",
-          background: INK,
+          background: PAPEL,
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "flex-start",
-          padding: "80px 96px",
           position: "relative",
+          fontFamily: "Bricolage",
         }}
       >
-        {/* Hex mesh de fundo — sutil, mesma estetica do site */}
-        <svg
-          width={size.width}
-          height={size.height}
-          viewBox={`0 0 ${size.width} ${size.height}`}
-          style={{ position: "absolute", top: 0, left: 0 }}
-        >
-          {hexes.map((h) =>
-            h.shaded ? (
-              <polygon
-                key={h.key}
-                points={h.points}
-                fill="rgba(239,233,218,0.09)"
-                stroke="rgba(239,233,218,0.10)"
-                strokeWidth={0.5}
-              />
-            ) : (
-              <polygon
-                key={h.key}
-                points={h.points}
-                fill="none"
-                stroke="rgba(239,233,218,0.06)"
-                strokeWidth={0.5}
-              />
-            ),
-          )}
-        </svg>
+        <FaixaAzulejo />
 
-        {/* Eyebrow */}
         <div
           style={{
-            color: PAPER,
-            fontSize: 22,
-            letterSpacing: "0.4em",
-            textTransform: "uppercase",
-            opacity: 0.6,
-            marginBottom: 32,
-            fontFamily: "sans-serif",
-            position: "relative",
-          }}
-        >
-          IA & software sob encomenda
-        </div>
-
-        {/* Wordmark */}
-        <div
-          style={{
-            color: PAPER,
-            fontSize: 140,
-            fontFamily: "Gloock",
-            lineHeight: 1,
-            letterSpacing: "-0.02em",
+            width: FAIXA_X,
+            height: "100%",
             display: "flex",
-            alignItems: "baseline",
-            position: "relative",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "64px 72px 60px",
           }}
         >
-          t
-          <span style={{ position: "relative", display: "flex" }}>
-            ı
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 20 20"
-              style={{ position: "absolute", top: 22, left: 4 }}
+          {/* Marca: tımeLabs com o hexágono de mel no lugar do pingo do i */}
+          <div style={{ display: "flex", alignItems: "flex-end", fontSize: 52, fontWeight: 800, color: TINTA, lineHeight: 1 }}>
+            t
+            <span style={{ position: "relative", display: "flex" }}>
+              ı
+              <svg width="11" height="11" viewBox="0 0 20 20" style={{ position: "absolute", top: 2, left: 2 }}>
+                <polygon points="10,0 18.66,5 18.66,15 10,20 1.34,15 1.34,5" fill={MEL} />
+              </svg>
+            </span>
+            meLabs
+          </div>
+
+          {/* Frase principal (a mesma da home) */}
+          <div
+            style={{
+              fontSize: 92,
+              fontWeight: 800,
+              color: TINTA,
+              lineHeight: 0.95,
+              letterSpacing: "-0.03em",
+              maxWidth: 690,
+            }}
+          >
+            A gente tira o trabalho repetitivo da sua equipe.
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <div
+              style={{
+                fontSize: 22,
+                fontWeight: 500,
+                color: MEL_ESCURO,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+              }}
             >
-              <polygon
-                points="10,0 18.66,5 18.66,15 10,20 1.34,15 1.34,5"
-                fill={MERCURY}
-              />
-            </svg>
-          </span>
-          meLabs
-        </div>
-
-        {/* Tagline */}
-        <div
-          style={{
-            color: MERCURY,
-            fontSize: 42,
-            fontFamily: "Instrument",
-            fontStyle: "italic",
-            marginTop: 32,
-            lineHeight: 1.2,
-            position: "relative",
-          }}
-        >
-          Devolvemos tempo ao seu negócio.
-        </div>
-
-        {/* URL no rodape */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: 56,
-            left: 96,
-            color: PAPER,
-            opacity: 0.5,
-            fontSize: 22,
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            fontFamily: "sans-serif",
-          }}
-        >
-          timelabs.com.br
+              IA e software sob encomenda · Belo Horizonte
+            </div>
+            <div style={{ fontSize: 24, fontWeight: 500, color: TINTA_SUAVE }}>timelabs.com.br</div>
+          </div>
         </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        {
-          name: "Gloock",
-          data: fontData,
-          style: "normal",
-          weight: 400,
-        },
-        {
-          name: "Instrument",
-          data: italicData,
-          style: "italic",
-          weight: 400,
-        },
+        { name: "Bricolage", data: pesada, style: "normal", weight: 800 },
+        { name: "Bricolage", data: media, style: "normal", weight: 500 },
       ],
     },
   );
