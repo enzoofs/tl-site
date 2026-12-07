@@ -1,0 +1,61 @@
+/* Base de todas as peças da marca TimeLabs (visual B, dez/2026).
+   Os HTML de src/ são montados em .build/ por gerar.py, por isso os
+   caminhos começam com ../ (fontes/ e logo/ ficam na raiz do v2). */
+
+@font-face {
+  font-family: "Bricolage";
+  src: url("../fontes/BricolageGrotesque-Variavel.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: block;
+}
+
+:root {
+  /* Paleta oficial (manual, página "Cores") */
+  --tinta: #2b2520;
+  --tinta-suave: #6b6258;
+  --papel: #faf8f2;
+  --bege: #efe9da;
+  --linha: #e6e0d0;
+  --mel: #e0b03a;
+  --mel-escuro: #8a5f0a;
+  --branco: #ffffff;
+  --fonte: "Bricolage", system-ui, sans-serif;
+  --azulejo: url("../logo/timelabs-azulejo.svg");
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: var(--fonte);
+  color: var(--tinta);
+  background: var(--papel);
+  font-kerning: normal;
+}
+
+/* Tipos de texto (mesma escala do site) */
+.display { font-weight: 800; font-stretch: 78%; letter-spacing: -0.02em; line-height: 0.95; margin: 0; text-wrap: balance; }
+.titulo { font-weight: 800; font-stretch: 80%; letter-spacing: -0.015em; line-height: 1; margin: 0; text-wrap: balance; }
+.subtitulo { font-weight: 700; font-stretch: 88%; letter-spacing: -0.015em; line-height: 1.15; margin: 0; }
+.texto { font-weight: 400; line-height: 1.55; margin: 0; }
+.suave { color: var(--tinta-suave); }
+.olho { font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mel-escuro); margin: 0; }
+
+/* Azulejo: sempre grafite com linhas cor de papel */
+.azulejo { background-color: var(--tinta); background-image: var(--azulejo); background-size: 72px 72px; }
+
+/* Selos de status (iguais aos cards do site) */
+.selo { display: inline-block; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 999px; padding: 0.35em 0.8em; background: var(--bege); color: var(--tinta-suave); }
+.selo-mel { background: var(--mel); color: var(--tinta); }
+
+/* Botões (pílula) */
+.botao { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 600; padding: 0.9em 1.4em; background: var(--tinta); color: var(--papel); text-decoration: none; }
+.botao-mel { background: var(--mel); color: var(--tinta); }
+.botao-claro { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--tinta); }
+
+/* Marcação de campo a preencher (some quando o dado existe) */
+.preencher { background: #ffe58a; outline: 1px dashed var(--mel-escuro); padding: 0 0.2em; }

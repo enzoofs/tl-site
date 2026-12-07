@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Post produto</title><link rel="stylesheet" href="base.css">
+<style>
+/* Post de produto: print sempre preenchendo o quadro inteiro (object-fit: cover). */
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:var(--bege)}
+.txt{position:absolute;left:88px;right:88px;top:88px}
+h1{font-size:88px}
+.quadro{position:absolute;left:88px;right:88px;top:470px;height:640px;border-radius:32px;overflow:hidden;background:var(--branco);border:2px solid var(--linha)}
+.quadro img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.pe{position:absolute;left:88px;right:88px;bottom:80px;display:flex;justify-content:space-between;align-items:center}
+.pe img{height:46px}
+</style></head>
+<body><div class="txt"><p class="selo selo-mel" style="font-size:22px">Grifo · no ar</p><h1 class="display" style="margin-top:32px">Um radar que mostra o que o seu cliente procura.</h1></div>
+<div class="quadro"><img src="../imagens/grifo-radar.webp" alt="Tela do radar do Grifo"></div>
+<div class="pe"><img src="../logo/timelabs-endosso.svg" alt="um produto TimeLabs"><span class="texto suave" style="font-size:26px">{{empresa.site}}</span></div></body></html>
