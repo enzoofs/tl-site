@@ -3,10 +3,6 @@
 // azulejo de linhas claras como detalhe. Paleta TimeLabs mantida.
 
 export const PELE_B = `
-/* desliga grão e vinheta do site atual só nesta rota (igual à /labs/mistura) */
-body::before, body::after { display: none !important; }
-body { background: #faf8f2; }
-
 .hn-b {
   --hn-fundo: #faf8f2;
   --hn-fundo-2: #efe9da;
@@ -29,7 +25,6 @@ body { background: #faf8f2; }
 }
 .hn-b .hn-h1, .hn-b .hn-h2 { font-weight: 800; font-stretch: 78%; letter-spacing: -0.035em; line-height: 0.95; }
 .hn-b .hn-h3, .hn-b .hn-nome, .hn-b .hn-quando { font-weight: 700; font-stretch: 85%; letter-spacing: -0.02em; }
-.hn-b .hn-marca { font-weight: 800; font-stretch: 75%; letter-spacing: -0.03em; }
 .hn-b .hn-olho, .hn-b .hn-papel, .hn-b .hn-selo, .hn-b .hn-rotulo { font-weight: 600; }
 .hn-b .hn-perguntas summary { font-weight: 600; font-size: 20px; }
 .hn-b .hn-hero-painel { background: #2b2520; }

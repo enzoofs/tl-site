@@ -10,7 +10,7 @@ export function Pagina({ children }: { children: React.ReactNode }) {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="main-content" className="pt-[56px]">
+      <main id="main-content">
         {children}
       </main>
       <Footer />

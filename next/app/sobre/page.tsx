@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import HexMesh from "@/components/ui/hex-mesh";
 import SectionReveal from "@/components/ui/section-reveal";
+import { ChamadaFinal } from "@/components/layout/secao";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 
 export const metadata: Metadata = {
@@ -61,97 +61,24 @@ const principios = [
   },
 ];
 
-/* Pointy-top regular hexagon, inscribed in a 173×200 viewBox.
-   Perimeter ≈ 600 units (6 edges × ~100). The animated "cometa" uses
-   stroke-dasharray to draw a short bright segment and stroke-dashoffset
-   to chase it around the polygon. */
-function FounderHex({
+/* Foto do fundador no visual B: retângulo arredondado, preto e branco,
+   ganha cor ao passar o mouse (igual à seção "Quem somos" da home). */
+function FotoFundador({
   initials,
   photoUrl,
   name,
-  index = 0,
 }: {
   initials: string;
   photoUrl?: string;
   name: string;
-  index?: number;
 }) {
-  const clipId = `hex-clip-${initials.toLowerCase()}`;
-  const outerPoints = "86.5,0 173,50 173,150 86.5,200 0,150 0,50";
-  const innerPoints = "86.5,8 165.5,54 165.5,146 86.5,192 7.5,146 7.5,54";
-
   return (
-    <div className="founder-hex-wrap">
-      <svg
-        viewBox="-3 -3 179 206"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label={`Imagem de ${name}`}
-        className="founder-hex"
-      >
-        <defs>
-          <linearGradient id={`grad-${clipId}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--paper-dim)" />
-            <stop offset="100%" stopColor="var(--bg)" />
-          </linearGradient>
-          <clipPath id={clipId}>
-            <polygon points={outerPoints} />
-          </clipPath>
-        </defs>
-
-        {photoUrl ? (
-          <image
-            href={photoUrl}
-            width="173"
-            height="200"
-            preserveAspectRatio="xMidYMid slice"
-            clipPath={`url(#${clipId})`}
-          />
-        ) : (
-          <polygon points={outerPoints} fill={`url(#grad-${clipId})`} />
-        )}
-
-        {/* Inner subtle stroke — editorial inset */}
-        <polygon
-          points={innerPoints}
-          fill="none"
-          stroke="currentColor"
-          strokeOpacity="0.08"
-          strokeWidth="1"
-        />
-
-        {/* Faint base hex outline — keeps the shape readable between sweeps */}
-        <polygon
-          points={outerPoints}
-          fill="none"
-          stroke="var(--mercury)"
-          strokeWidth="1"
-          strokeOpacity="0.22"
-        />
-
-        {/* Animated gold comet — short dash chases the perimeter */}
-        <polygon
-          points={outerPoints}
-          fill="none"
-          stroke="var(--mercury)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          className="founder-hex-trail"
-          style={{ animationDelay: `${index * -1.7}s` }}
-        />
-
-        {!photoUrl && (
-          <text
-            x="86.5"
-            y="100"
-            textAnchor="middle"
-            dominantBaseline="central"
-            className="founder-initials"
-          >
-            {initials}
-          </text>
-        )}
-      </svg>
+    <div className="founder-foto">
+      {photoUrl ? (
+        <Image src={photoUrl} alt={name} fill sizes="(max-width: 768px) 100vw, 33vw" />
+      ) : (
+        <span className="founder-initials">{initials}</span>
+      )}
     </div>
   );
 }
@@ -163,9 +90,9 @@ export default function SobrePage() {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="main-content" className="pt-[56px]">
+      <main id="main-content">
         {/* HERO */}
-        <SectionReveal as="section" data-hex-density="0.06">
+        <SectionReveal as="section">
           <div
             style={{
               position: "relative",
@@ -174,7 +101,6 @@ export default function SobrePage() {
               padding: "var(--sp-8) var(--sp-5) var(--sp-6)",
             }}
           >
-            <HexMesh variant="light" density={0.06} />
             <div
               style={{
                 position: "relative",
@@ -188,7 +114,6 @@ export default function SobrePage() {
               <p
                 style={{
                   fontFamily: "var(--font-italic)",
-                  fontStyle: "italic",
                   fontSize: "clamp(22px, 2.6vw, 32px)",
                   lineHeight: 1.3,
                   color: "var(--fg-soft)",
@@ -203,7 +128,7 @@ export default function SobrePage() {
         </SectionReveal>
 
         {/* FOUNDERS */}
-        <SectionReveal as="section" data-hex-density="0.05">
+        <SectionReveal as="section">
           <div
             style={{
               position: "relative",
@@ -212,7 +137,6 @@ export default function SobrePage() {
               padding: "var(--sp-7) var(--sp-5)",
             }}
           >
-            <HexMesh variant="light" density={0.05} />
             <div
               style={{
                 position: "relative",
@@ -223,13 +147,12 @@ export default function SobrePage() {
             >
               <p className="eyebrow">Fundadores</p>
               <div className="founders-grid">
-                {founders.map((f, i) => (
+                {founders.map((f) => (
                   <article key={f.name} className="founder-card">
-                    <FounderHex
+                    <FotoFundador
                       initials={f.initials}
                       photoUrl={f.photoUrl}
                       name={f.name}
-                      index={i}
                     />
                     <h2 className="founder-name">{f.name}</h2>
                     <p className="founder-role">{f.role}</p>
@@ -250,7 +173,7 @@ export default function SobrePage() {
         </SectionReveal>
 
         {/* NARRATIVA — por que existimos */}
-        <SectionReveal as="section" data-hex-density="0.05">
+        <SectionReveal as="section">
           <div
             style={{
               position: "relative",
@@ -259,7 +182,6 @@ export default function SobrePage() {
               padding: "var(--sp-8) var(--sp-5)",
             }}
           >
-            <HexMesh variant="light" density={0.05} />
             <div
               style={{
                 position: "relative",
@@ -310,7 +232,7 @@ export default function SobrePage() {
         </SectionReveal>
 
         {/* PRINCÍPIOS */}
-        <SectionReveal as="section" data-hex-density="0.06">
+        <SectionReveal as="section">
           <div
             style={{
               position: "relative",
@@ -319,7 +241,6 @@ export default function SobrePage() {
               padding: "var(--sp-7) var(--sp-5)",
             }}
           >
-            <HexMesh variant="light" density={0.06} />
             <div
               style={{
                 position: "relative",
@@ -348,39 +269,11 @@ export default function SobrePage() {
         </SectionReveal>
 
         {/* CTA */}
-        <SectionReveal as="section" data-hex-density="0.10">
-          <div
-            style={{
-              position: "relative",
-              isolation: "isolate",
-              background: "var(--ink)",
-              color: "var(--paper)",
-              padding: "var(--sp-7) var(--sp-5)",
-              textAlign: "center",
-              overflow: "hidden",
-            }}
-          >
-            <HexMesh variant="dark" density={0.10} />
-            <div
-              style={{
-                position: "relative",
-                zIndex: 1,
-                maxWidth: 640,
-                margin: "0 auto",
-              }}
-            >
-              <p
-                className="hl-italic hl-gold"
-                style={{ textAlign: "center", marginBottom: "var(--sp-3)" }}
-              >
-                Quer entender se faz sentido pra sua operação?
-              </p>
-              <Link href="/#agendar" className="cta-link">
-                Agendar conversa
-              </Link>
-            </div>
-          </div>
-        </SectionReveal>
+        <ChamadaFinal
+          titulo="Quer entender se faz sentido pra sua operação?"
+          texto="Uma conversa de 30 minutos para mapear a sua operação, antes de qualquer proposta."
+          botoes={[{ rotulo: "Agendar conversa", href: "/#agendar" }]}
+        />
       </main>
       <Footer />
       <WhatsAppFloat />
@@ -397,49 +290,27 @@ export default function SobrePage() {
           text-align: left;
           color: var(--fg);
         }
-        .founder-hex-wrap {
-          width: 100%;
-          max-width: 220px;
+        .founder-foto {
+          position: relative;
+          aspect-ratio: 4 / 5;
+          border-radius: 20px;
+          overflow: hidden;
+          background: var(--paper);
           margin: 0 0 var(--sp-3);
-          /* Depth shadow movida pro wrapper — composita uma vez, nao
-             interfere com a animacao do trail dentro do SVG. */
-          filter: drop-shadow(0 8px 24px rgba(43, 37, 32, 0.08));
+          display: grid;
+          place-items: center;
         }
-        [data-theme="dark"] .founder-hex-wrap {
-          filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
+        .founder-foto img {
+          object-fit: cover;
+          filter: grayscale(1) contrast(1.05);
+          transition: filter .4s;
         }
-        .founder-hex {
-          width: 100%;
-          height: auto;
-          display: block;
-          overflow: visible;
-        }
-        /* Cometa dourado correndo o perimetro do hexagono.
-           Perimetro ≈ 600 unidades no viewBox → trail ~ 78u + gap ~ 522u.
-           will-change isola em layer GPU pra o filter nao forcar repaint
-           do SVG inteiro a cada frame. */
-        .founder-hex-trail {
-          stroke-dasharray: 78 522;
-          stroke-dashoffset: 0;
-          animation: founder-hex-trail-spin 5.2s linear infinite;
-          will-change: stroke-dashoffset;
-        }
-        @keyframes founder-hex-trail-spin {
-          to { stroke-dashoffset: -600; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .founder-hex-trail {
-            animation: none;
-            stroke-dasharray: none;
-            stroke-opacity: 0.9;
-          }
-        }
+        .founder-card:hover .founder-foto img { filter: none; }
         .founder-initials {
           font-family: var(--font-display);
+          font-weight: 800;
           font-size: 56px;
-          letter-spacing: var(--track-display);
-          fill: var(--mercury);
-          opacity: 0.9;
+          color: var(--mercury-deep);
         }
         .founder-name {
           font-family: var(--font-display);
@@ -466,7 +337,6 @@ export default function SobrePage() {
         }
         .founder-bio--placeholder {
           font-family: var(--font-italic);
-          font-style: italic;
           color: var(--fg-soft);
           opacity: 0.7;
         }
@@ -512,22 +382,6 @@ export default function SobrePage() {
         }
 
         /* ---- CTA ---- */
-        .cta-link {
-          display: inline-block;
-          font-family: var(--font-mono);
-          font-size: 11px;
-          letter-spacing: 3px;
-          text-transform: uppercase;
-          text-decoration: none;
-          color: var(--ink);
-          background: var(--mercury);
-          padding: 14px 32px;
-          transition: background 0.25s var(--ease);
-        }
-        .cta-link:hover {
-          background: var(--mercury-soft);
-        }
-
         /* ---- RESPONSIVE ---- */
         @media (max-width: 1024px) {
           .founders-grid {
@@ -544,8 +398,8 @@ export default function SobrePage() {
             grid-template-columns: 1fr;
             gap: var(--sp-5);
           }
-          .founder-hex-wrap {
-            max-width: 180px;
+          .founder-foto {
+            aspect-ratio: 1 / 1;
           }
         }
       `}</style>

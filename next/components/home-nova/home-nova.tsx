@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Header } from "@/components/layout/header";
 import { JsonLd } from "@/components/ui/json-ld";
 import { LINK_AGENDAR, linkWhatsapp } from "@/lib/contato";
 import { FRENTES, PASSOS, PERGUNTAS, PESSOAS, PROJETOS, TAREFAS, type Projeto } from "./conteudo";
@@ -24,16 +25,8 @@ type Props = {
   faqJsonLd?: boolean;
 };
 
-// Links do menu (os de "#" são seções desta página)
-const MENU = [
-  { rotulo: "Projetos", href: "#projetos" },
-  { rotulo: "O que fazemos", href: "#o-que-fazemos" },
-  { rotulo: "Soluções", href: "/solucoes" },
-  { rotulo: "Quem somos", href: "#quem-somos" },
-  { rotulo: "Blog", href: "/blog" },
-] as const;
 
-function CartaoProjeto({ p }: { p: Projeto }) {
+export function CartaoProjeto({ p }: { p: Projeto }) {
   const conteudo = (
     <>
       <div className={`hn-print${p.imagem ? "" : " hn-print-vazio"}`}>
@@ -69,24 +62,7 @@ export function HomeNova({ className = "", estilos, Padrao, aviso, agenda, faqJs
     <div className={`hn ${className}`}>
       {aviso && <p className="hn-aviso">{aviso}</p>}
 
-      <header className="hn-nav">
-        <Link href="/" className="hn-marca" aria-label="TimeLabs, página inicial">
-          tı<span className="hn-marca-ponto" aria-hidden="true" />meLabs
-        </Link>
-        <nav className="hn-menu" aria-label="Principal">
-          {MENU.map((m) => <a key={m.href} href={m.href}>{m.rotulo}</a>)}
-          <a href={LINK_AGENDAR} className="hn-botao">Agendar conversa</a>
-        </nav>
-        {/* Menu do celular: <details> abre e fecha sem JavaScript */}
-        <details className="hn-menu-celular">
-          <summary aria-label="Abrir menu">Menu</summary>
-          <nav aria-label="Principal (celular)">
-            {MENU.map((m) => <a key={m.href} href={m.href}>{m.rotulo}</a>)}
-            <Link href="/sobre">Sobre</Link>
-            <a href={LINK_AGENDAR} className="hn-botao hn-botao-mel">Agendar conversa</a>
-          </nav>
-        </details>
-      </header>
+      <Header />
 
       <main id="main-content">
         {/* 1. Hero: uma frase, um parágrafo, dois botões e um produto real */}

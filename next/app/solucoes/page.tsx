@@ -26,7 +26,6 @@ export default function SolucoesPage() {
         <p
           style={{
             fontFamily: "var(--font-italic)",
-            fontStyle: "italic",
             fontSize: "clamp(22px, 2.6vw, 32px)",
             lineHeight: 1.3,
             color: "var(--fg-soft)",

@@ -44,7 +44,6 @@ export default function BlogPage() {
       <style>{`
         .blog-intro {
           font-family: var(--font-italic);
-          font-style: italic;
           font-size: clamp(20px, 2vw, 26px);
           line-height: 1.35;
           color: var(--fg-soft);

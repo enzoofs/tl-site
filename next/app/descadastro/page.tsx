@@ -25,7 +25,7 @@ export default async function DescadastroPage({
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="main-content" className="pt-[56px]">
+      <main id="main-content">
         <article className="legal-page">
           <p className="eyebrow">Preferências de e-mail</p>
           <h1 className="hl-gloock">Descadastro</h1>
@@ -53,7 +53,6 @@ export default async function DescadastroPage({
         }
         .legal-lede {
           font-family: var(--font-italic);
-          font-style: italic;
           font-size: 19px;
           line-height: 1.55;
           color: var(--fg-soft);

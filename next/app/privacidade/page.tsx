@@ -166,7 +166,7 @@ export default function PrivacidadePage() {
         Pular para o conteúdo
       </a>
       <Header />
-      <main id="main-content" className="pt-[56px]">
+      <main id="main-content">
         <article className="legal-page">
           <p className="eyebrow">Documento legal</p>
           <h1 className="hl-gloock">Política de Privacidade</h1>
@@ -215,7 +215,6 @@ export default function PrivacidadePage() {
         }
         .legal-lede {
           font-family: var(--font-italic);
-          font-style: italic;
           font-size: 19px;
           line-height: 1.55;
           color: var(--fg-soft);

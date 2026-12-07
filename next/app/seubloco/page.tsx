@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import HexMesh from "@/components/ui/hex-mesh";
 import SectionReveal from "@/components/ui/section-reveal";
+import { ChamadaFinal } from "@/components/layout/secao";
 import Button from "@/components/ui/button";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 
@@ -168,7 +168,7 @@ function Secao({
   children: React.ReactNode;
 }) {
   return (
-    <SectionReveal as="section" data-hex-density="0.05">
+    <SectionReveal as="section">
       <div
         style={{
           position: "relative",
@@ -177,7 +177,6 @@ function Secao({
           padding: "var(--sp-7) var(--sp-5)",
         }}
       >
-        <HexMesh variant="light" density={0.05} />
         <div style={{ position: "relative", zIndex: 1, maxWidth, margin: "0 auto" }}>
           {children}
         </div>
@@ -241,9 +240,9 @@ export default function SeuBlocoPage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <main id="main-content" className="pt-[56px]">
+      <main id="main-content">
         {/* HERO */}
-        <SectionReveal as="section" data-hex-density="0.06">
+        <SectionReveal as="section">
           <div
             style={{
               position: "relative",
@@ -252,7 +251,6 @@ export default function SeuBlocoPage() {
               padding: "var(--sp-8) var(--sp-5) var(--sp-6)",
             }}
           >
-            <HexMesh variant="light" density={0.06} />
             <div
               style={{
                 position: "relative",
@@ -273,7 +271,6 @@ export default function SeuBlocoPage() {
                 <p
                   style={{
                     fontFamily: "var(--font-italic)",
-                    fontStyle: "italic",
                     fontSize: "clamp(20px, 2.4vw, 28px)",
                     lineHeight: 1.3,
                     color: "var(--fg-soft)",
@@ -472,31 +469,11 @@ export default function SeuBlocoPage() {
         </Secao>
 
         {/* CTA FINAL */}
-        <SectionReveal as="section" data-hex-density="0.12">
-          <div
-            style={{
-              position: "relative",
-              isolation: "isolate",
-              background: "var(--ink)",
-              color: "var(--paper)",
-              padding: "var(--sp-7) var(--sp-5)",
-              textAlign: "center",
-            }}
-          >
-            <HexMesh variant="dark" density={0.12} />
-            <div style={{ position: "relative", zIndex: 1, maxWidth: 760, margin: "0 auto" }}>
-              <h2 className="hl-gloock hl-mid" style={{ color: "var(--paper)" }}>
-                Chega de caderno no ensaio.
-              </h2>
-              <p style={{ margin: "var(--sp-3) 0 var(--sp-4)", lineHeight: 1.7 }}>
-                Fale com a gente e veja o Seu Bloco funcionando no seu bloco.
-              </p>
-              <Button href={WHATSAPP_SEUBLOCO} variant="mercury">
-                Falar com a TimeLabs
-              </Button>
-            </div>
-          </div>
-        </SectionReveal>
+        <ChamadaFinal
+          titulo="Chega de caderno no ensaio."
+          texto="Fale com a gente e veja o Seu Bloco funcionando no seu bloco."
+          botoes={[{ rotulo: "Falar com a TimeLabs", href: WHATSAPP_SEUBLOCO }]}
+        />
       </main>
       <Footer />
       <WhatsAppFloat />

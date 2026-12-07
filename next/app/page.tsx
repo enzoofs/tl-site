@@ -4,7 +4,6 @@ import { HomeNova } from "@/components/home-nova/home-nova";
 import { ESTRUTURA } from "@/components/home-nova/estrutura";
 import { PELE_B } from "@/components/home-nova/pele-b";
 import { PadraoAzulejo } from "@/components/home-nova/padroes";
-import { bricolage } from "@/components/home-nova/fonte";
 import { Agenda } from "@/components/home-nova/agenda";
 
 // Home (overhaul de 07/12/2026): estrutura padrão com a pele B
@@ -17,7 +16,7 @@ export default function Home() {
         Pular para o conteúdo
       </a>
       <HomeNova
-        className={`hn-b ${bricolage.variable}`}
+        className="hn-b"
         estilos={ESTRUTURA + PELE_B}
         Padrao={PadraoAzulejo}
         agenda={<Agenda />}

@@ -19,17 +19,18 @@ type AsButton = ButtonOwnProps & { href?: undefined } & Omit<
 
 type ButtonProps = AsAnchor | AsButton;
 
+// Botões no visual B: pílula, Bricolage seminegrito, sem caixa alta.
 const base: React.CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  fontFamily: "var(--font-mono)",
-  fontSize: 11,
-  letterSpacing: 3,
-  textTransform: "uppercase",
+  fontFamily: "var(--font-body)",
+  fontWeight: 600,
+  fontSize: 16,
+  lineHeight: 1,
   textDecoration: "none",
-  borderRadius: 0,
-  padding: "14px 32px",
+  borderRadius: 999,
+  padding: "17px 26px",
   cursor: "pointer",
   transition: "background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease)",
 };
@@ -37,18 +38,18 @@ const base: React.CSSProperties = {
 const variants: Record<Variant, React.CSSProperties> = {
   primary: {
     background: "var(--ink)",
-    color: "var(--mercury)",
-    border: "1px solid var(--ink)",
+    color: "var(--paper-alt)",
+    border: "1.5px solid var(--ink)",
   },
   secondary: {
     background: "transparent",
     color: "var(--ink)",
-    border: "1px solid var(--ink)",
+    border: "1.5px solid var(--ink)",
   },
   mercury: {
     background: "var(--mercury)",
     color: "var(--ink)",
-    border: "1px solid var(--mercury)",
+    border: "1.5px solid var(--mercury)",
   },
 };
 

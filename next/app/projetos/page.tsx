@@ -1,54 +1,18 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Pagina } from "@/components/layout/pagina";
-import {
-  Secao,
-  ChamadaFinal,
-  estiloGrade,
-  estiloCartao,
-} from "@/components/layout/secao";
+import { Secao, ChamadaFinal } from "@/components/layout/secao";
+import { CartaoProjeto } from "@/components/home-nova/home-nova";
+import { PROJETOS } from "@/components/home-nova/conteudo";
+import { ESTRUTURA } from "@/components/home-nova/estrutura";
+import { PELE_B } from "@/components/home-nova/pele-b";
 import { linkWhatsapp } from "@/lib/contato";
 
 export const metadata: Metadata = {
   title: "Projetos e produtos próprios — TimeLabs",
   description:
-    "Além dos projetos sob encomenda, a TimeLabs desenvolve produtos próprios: Grifo, Seu Bloco e o Gerador de Conteúdo. Veja o que já está no ar e o que está em desenvolvimento.",
+    "Além dos projetos sob encomenda, a TimeLabs desenvolve produtos próprios: Grifo, Seu Bloco, Gerador de Conteúdo e Na Régua. Veja o que já está no ar e o que está em desenvolvimento.",
   alternates: { canonical: "/projetos" },
 };
-
-type Projeto = {
-  nome: string;
-  situacao: "No ar" | "Em desenvolvimento";
-  texto: string;
-  /** Destino do cartão; sem link = ainda não tem página pública */
-  href?: string;
-  rotulo?: string;
-};
-
-const PROJETOS: Projeto[] = [
-  {
-    nome: "Grifo",
-    situacao: "No ar",
-    texto:
-      "Mede como a sua marca é citada no ChatGPT, no Gemini e no Google, entrega o plano de ações e escreve os artigos para aparecer mais.",
-    href: "/grifo",
-    rotulo: "Conhecer o Grifo",
-  },
-  {
-    nome: "Seu Bloco",
-    situacao: "No ar",
-    texto:
-      "Plataforma para blocos de carnaval organizarem ensaios, presença e cobrança, com acesso próprio para cada bloco.",
-    href: "/seubloco",
-    rotulo: "Conhecer o Seu Bloco",
-  },
-  {
-    nome: "Gerador de Conteúdo",
-    situacao: "Em desenvolvimento",
-    texto:
-      "Gera o texto, a arte e as hashtags dos posts a partir de um briefing. Uma pessoa revisa e aprova; depois da aprovação, a publicação no Instagram é agendada e feita automaticamente (em fase de testes).",
-  },
-];
 
 export default function ProjetosPage() {
   return (
@@ -59,7 +23,6 @@ export default function ProjetosPage() {
         <p
           style={{
             fontFamily: "var(--font-italic)",
-            fontStyle: "italic",
             fontSize: "clamp(22px, 2.6vw, 32px)",
             lineHeight: 1.3,
             color: "var(--fg-soft)",
@@ -72,47 +35,19 @@ export default function ProjetosPage() {
         </p>
       </Secao>
 
-      <Secao fundo="var(--bg-alt)">
-        <div style={estiloGrade}>
-          {PROJETOS.map((p) => (
-            <article key={p.nome} style={estiloCartao}>
-              <p className="eyebrow" style={{ marginBottom: "var(--sp-1)" }}>
-                {p.situacao}
-              </p>
-              <h2
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: 28,
-                  margin: "0 0 var(--sp-2)",
-                }}
-              >
-                {p.nome}
-              </h2>
-              <p style={{ lineHeight: 1.6, margin: "0 0 var(--sp-2)" }}>
-                {p.texto}
-              </p>
-              {p.href && p.rotulo && (
-                <Link
-                  href={p.href}
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 11,
-                    letterSpacing: 3,
-                    textTransform: "uppercase",
-                    color: "var(--gold-text)",
-                  }}
-                >
-                  {p.rotulo} →
-                </Link>
-              )}
-            </article>
-          ))}
-        </div>
-        <p style={{ lineHeight: 1.7, maxWidth: 720, marginTop: "var(--sp-5)" }}>
-          Outros projetos estão em desenvolvimento neste momento e serão
-          anunciados aqui quando estiverem prontos.
-        </p>
-      </Secao>
+      {/* Mesmos cartões com print da home (components/home-nova) */}
+      <div className="hn hn-b">
+        <section className="hn-secao" style={{ paddingTop: 0 }}>
+          <div className="hn-projetos">
+            {PROJETOS.map((p) => <CartaoProjeto key={p.nome} p={p} />)}
+          </div>
+          <p className="hn-texto" style={{ marginTop: 40 }}>
+            Outros projetos estão em desenvolvimento neste momento e serão
+            anunciados aqui quando estiverem prontos.
+          </p>
+        </section>
+        <style>{ESTRUTURA + PELE_B}</style>
+      </div>
 
       <ChamadaFinal
         titulo="Quer acompanhar de perto?"

@@ -6,16 +6,6 @@ export const ESTRUTURA = `
 .hn { background: var(--hn-fundo); color: var(--hn-tinta); font-family: var(--hn-fonte-texto); }
 .hn-aviso { margin: 0; padding: 8px 16px; font: 500 13px/1.4 system-ui, sans-serif; text-align: center; background: #f6e3a6; color: #2b2520; }
 
-/* ---------- Navegação ---------- */
-.hn-nav { display: flex; justify-content: space-between; align-items: center; max-width: 1280px; margin: 0 auto; padding: 20px 32px; }
-.hn-marca { font-family: var(--hn-fonte-titulo); font-size: 30px; line-height: 1; color: var(--hn-tinta); text-decoration: none; position: relative; }
-.hn-marca-ponto { position: absolute; left: 0.43em; top: -0.02em; width: 0.2em; height: 0.2em; background: var(--hn-mel); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-.hn-menu { display: flex; gap: 28px; align-items: center; }
-.hn-menu a { color: var(--hn-tinta); text-decoration: none; font-size: 16px; }
-.hn-menu a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--hn-mel); }
-.hn-menu a.hn-botao { padding: 12px 20px; font-size: 15px; color: var(--hn-fundo); }
-.hn-menu a.hn-botao:hover { text-decoration: none; }
-
 /* ---------- Tipografia ---------- */
 .hn-olho { font-family: var(--hn-fonte-olho); font-size: 13px; letter-spacing: var(--hn-olho-espaco, 0.18em); text-transform: uppercase; color: var(--hn-mel-escuro); margin: 0 0 16px; }
 .hn-h1 { font-family: var(--hn-fonte-titulo); font-size: clamp(44px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 24px; max-width: 12em; text-wrap: balance; }
@@ -97,19 +87,8 @@ a.hn-projeto:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -28px 
 .hn-agenda-alt { margin: 16px 0 0; font-size: 15px; color: var(--hn-tinta-2); }
 .hn-agenda-alt a { color: var(--hn-tinta); }
 
-/* ---------- Menu do celular ---------- */
-.hn-menu-celular { display: none; position: relative; }
-.hn-menu-celular summary { list-style: none; cursor: pointer; padding: 10px 18px; border-radius: var(--hn-raio-botao); box-shadow: inset 0 0 0 1.5px var(--hn-tinta); font-weight: 600; }
-.hn-menu-celular summary::-webkit-details-marker { display: none; }
-.hn-menu-celular nav { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: min(300px, 88vw); display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--hn-cartao); border: 1px solid var(--hn-linha); border-radius: 16px; box-shadow: 0 24px 48px -24px rgba(43, 37, 32, 0.45); }
-.hn-menu-celular nav a { padding: 12px 8px; color: var(--hn-tinta); text-decoration: none; font-size: 17px; }
-.hn-menu-celular nav a.hn-botao { margin-top: 8px; padding: 16px; }
-
 /* ---------- Celular ---------- */
 @media (max-width: 960px) {
-  .hn-nav { padding: 16px; }
-  .hn-menu { display: none; }
-  .hn-menu-celular { display: block; }
   .hn-agenda { min-height: 720px; margin-left: -8px; margin-right: -8px; }
   .hn-hero { grid-template-columns: 1fr; gap: 40px; padding: 24px 16px 72px; }
   .hn-secao { padding: 72px 16px; }

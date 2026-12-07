@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { bricolage } from "@/components/home-nova/fonte";
 
 const gloock = localFont({
   src: "../fonts/Gloock-Regular.ttf",
   variable: "--font-gloock",
   display: "swap",
+  preload: false, // só os protótipos em /labs usam
 });
 
 const instrumentSerif = localFont({
@@ -15,6 +17,7 @@ const instrumentSerif = localFont({
   ],
   variable: "--font-instrument-serif",
   display: "swap",
+  preload: false, // só os protótipos em /labs usam
 });
 
 const ibmPlexSerif = localFont({
@@ -25,6 +28,7 @@ const ibmPlexSerif = localFont({
   ],
   variable: "--font-ibm-plex-serif",
   display: "swap",
+  preload: false, // só os protótipos em /labs usam
 });
 
 const ibmPlexMono = localFont({
@@ -34,6 +38,7 @@ const ibmPlexMono = localFont({
   ],
   variable: "--font-ibm-plex-mono",
   display: "swap",
+  preload: false, // só os protótipos em /labs usam
 });
 
 export const metadata: Metadata = {
@@ -80,21 +85,11 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${gloock.variable} ${instrumentSerif.variable} ${ibmPlexSerif.variable} ${ibmPlexMono.variable}`}
+      className={`${bricolage.variable} ${gloock.variable} ${instrumentSerif.variable} ${ibmPlexSerif.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <meta name="theme-color" content="#EFE9DA" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                var saved = localStorage.getItem('timelabs-theme');
-                if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-              })();
-            `,
-          }}
-        />
+        <meta name="theme-color" content="#FAF8F2" />
         {/* Plausible Analytics — privacy-friendly. Em <head> direto pra
            aparecer no HTML server-rendered (verificador do Plausible faz
            scrape do HTML cru). */}

@@ -118,16 +118,17 @@ export function ArtigoLayout({
         .artigo-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
         .artigo-titulo {
           font-family: var(--font-display);
-          font-weight: 400;
-          font-size: clamp(34px, 4.6vw, 54px);
-          line-height: 1.08;
-          letter-spacing: var(--track-display);
+          font-weight: 800;
+          font-stretch: 78%;
+          font-size: clamp(38px, 4.8vw, 64px);
+          line-height: 0.98;
+          letter-spacing: -0.035em;
+          text-wrap: balance;
           color: var(--fg);
           margin: 0 0 var(--sp-3);
         }
         .artigo-linha-fina {
           font-family: var(--font-italic);
-          font-style: italic;
           font-size: clamp(20px, 2vw, 24px);
           line-height: 1.4;
           color: var(--fg-soft);

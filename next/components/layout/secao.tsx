@@ -1,19 +1,18 @@
-import HexMesh from "@/components/ui/hex-mesh";
+import { Azulejo } from "@/components/direcoes/azulejo";
 import SectionReveal from "@/components/ui/section-reveal";
 import Button from "@/components/ui/button";
 
-// Seção padrão (mesmo visual do /sobre e do /grifo).
+// Seção padrão das páginas internas (visual B: fundo liso, sem hexágonos).
 export function Secao({
   fundo = "var(--bg)",
   maxWidth = 1080,
   topo = false,
-  leitura = false,
   id,
   children,
 }: {
   fundo?: "var(--bg)" | "var(--bg-alt)";
   maxWidth?: number;
-  /** true = seção de texto corrido: textura de hexágonos bem mais discreta */
+  /** sem efeito no visual B (não há mais textura); mantido para não quebrar chamadas */
   leitura?: boolean;
   /** id do bloco interno (permite regras de CSS específicas, ex.: margem no celular) */
   id?: string;
@@ -22,22 +21,18 @@ export function Secao({
   children: React.ReactNode;
 }) {
   return (
-    <SectionReveal as="section" data-hex-density="0.05">
+    <SectionReveal as="section">
       <div
         id={id}
         style={{
           position: "relative",
           isolation: "isolate",
           background: fundo,
-          ...(leitura
-            ? ({ "--mesh-base": 0.25, "--mesh-hover": 0.4, "--mesh-mobile": 0.2 } as React.CSSProperties)
-            : {}),
           padding: topo
-            ? "var(--sp-8) var(--sp-5) var(--sp-6)"
+            ? "var(--sp-6) var(--sp-5) var(--sp-6)"
             : "var(--sp-7) var(--sp-5)",
         }}
       >
-        <HexMesh variant="light" density={0.05} />
         <div
           style={{ position: "relative", zIndex: 1, maxWidth, margin: "0 auto" }}
         >
@@ -48,7 +43,8 @@ export function Secao({
   );
 }
 
-// Faixa escura de chamada para ação, no fim da página.
+// Chamada para ação no fim da página: azulejo grafite com caixa clara
+// (mesmo desenho do bloco de contato da home).
 export function ChamadaFinal({
   titulo,
   texto,
@@ -59,37 +55,37 @@ export function ChamadaFinal({
   botoes: { rotulo: string; href: string; secundario?: boolean }[];
 }) {
   return (
-    <SectionReveal as="section" data-hex-density="0.12">
+    <SectionReveal as="section">
       <div
+        className="tl-chamada"
         style={{
           position: "relative",
           isolation: "isolate",
+          overflow: "hidden",
           background: "var(--ink)",
-          color: "var(--paper)",
-          padding: "var(--sp-7) var(--sp-5)",
-          textAlign: "center",
+          padding: "var(--sp-8) var(--sp-5)",
         }}
       >
-        <HexMesh variant="dark" density={0.12} />
+        <Azulejo id="tl-chamada-azulejo" fundo="#2b2520" linha="#efe9da" />
         <div
-          style={{ position: "relative", zIndex: 1, maxWidth: 760, margin: "0 auto" }}
+          className="tl-chamada-caixa"
+          style={{
+            position: "relative",
+            maxWidth: 780,
+            margin: "0 auto",
+            background: "var(--paper-alt)",
+            color: "var(--ink)",
+            borderRadius: 20,
+            padding: "var(--sp-6)",
+          }}
         >
-          <h2 className="hl-gloock hl-mid" style={{ color: "var(--paper)" }}>
-            {titulo}
-          </h2>
-          <p style={{ margin: "var(--sp-3) 0 var(--sp-4)", lineHeight: 1.7 }}>
+          <h2 className="hl-gloock hl-mid">{titulo}</h2>
+          <p style={{ margin: "0 0 var(--sp-4)", lineHeight: 1.6, fontSize: 19, maxWidth: 34 * 16 }}>
             {texto}
           </p>
-          <div
-            style={{
-              display: "flex",
-              gap: "var(--sp-2)",
-              flexWrap: "wrap",
-              justifyContent: "center",
-            }}
-          >
-            {botoes.map((b) => (
-              <Button key={b.rotulo} href={b.href} variant="mercury">
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            {botoes.map((b, i) => (
+              <Button key={b.rotulo} href={b.href} variant={i === 0 ? "mercury" : "secondary"}>
                 {b.rotulo}
               </Button>
             ))}
@@ -109,7 +105,8 @@ export const estiloGrade: React.CSSProperties = {
 };
 
 export const estiloCartao: React.CSSProperties = {
-  border: "1px solid var(--paper-soft)",
+  border: "1px solid #e6e0d0",
+  borderRadius: 20,
   padding: "var(--sp-4)",
-  background: "var(--bg)",
+  background: "#fff",
 };
