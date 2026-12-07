@@ -8,6 +8,8 @@ export type Artigo = {
   /** AAAA-MM-DD */
   data: string;
   autor: string;
+  /** minutos de leitura (≈ 200 palavras por minuto) */
+  leitura: number;
 };
 
 export const ARTIGOS: Artigo[] = [
@@ -18,6 +20,7 @@ export const ARTIGOS: Artigo[] = [
       "Fizemos com a TimeLabs o mesmo teste que fazemos para clientes. O resultado, o que descobrimos e o que estamos mudando.",
     data: "2026-11-19",
     autor: "Enzo Ferraz",
+    leitura: 2,
   },
   {
     slug: "chatgpt-confunde-empresas-com-nome-parecido",
@@ -26,5 +29,6 @@ export const ARTIGOS: Artigo[] = [
       "Quando perguntamos direto pela TimeLabs, a IA falou de outra empresa em 3 de 4 respostas. Por que isso acontece e como reduzir o problema.",
     data: "2026-11-19",
     autor: "Enzo Ferraz",
+    leitura: 2,
   },
 ];
