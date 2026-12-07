@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Apresentação · TimeLabs</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Slides 16:9 em 1280 × 720 px (mesma proporção do PowerPoint e do Google Slides) */
+@page { size: 1280px 720px; margin: 0; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: var(--papel); page-break-after: always; padding: 72px 80px; }
+.slide:last-child { page-break-after: auto; }
+.marca-canto { position: absolute; left: 80px; bottom: 48px; height: 26px; }
+.pag { position: absolute; right: 80px; bottom: 50px; font-size: 15px; color: var(--tinta-suave); }
+.capa { display: grid; grid-template-columns: 1fr 400px; padding: 0; }
+.capa .esq { padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
+.capa .esq img { height: 40px; align-self: flex-start; }
+.capa h1 { font-size: 92px; }
+.capa .azulejo { background-size: 100px 100px; }
+.secao { padding: 0; }
+.secao .azulejo { position: absolute; inset: 0; background-size: 120px 120px; }
+.secao .caixa { position: absolute; left: 80px; top: 50%; transform: translateY(-50%); background: var(--papel); border-radius: 28px; padding: 48px 56px; max-width: 760px; }
+.secao h2 { font-size: 72px; margin-top: 12px; }
+.conteudo { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.conteudo h2 { font-size: 58px; }
+.passos { display: grid; gap: 14px; }
+.passo { background: var(--branco); border: 1px solid var(--linha); border-radius: 20px; padding: 20px 24px; display: grid; grid-template-columns: 38px 1fr; gap: 16px; }
+.passo b { width: 38px; height: 38px; border-radius: 50%; background: var(--mel); display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+.passo h3 { font-size: 22px; } .passo p { font-size: 16px; margin-top: 4px; }
+.numeros h2 { font-size: 58px; max-width: 900px; }
+.linha-num { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+.linha-num div { border-top: 3px solid var(--tinta); padding-top: 18px; }
+.linha-num strong { display: block; font-size: 120px; font-weight: 800; font-stretch: 75%; letter-spacing: -0.04em; line-height: 0.9; }
+.linha-num span { font-size: 18px; color: var(--tinta-suave); }
+.fim { background: var(--tinta); color: var(--papel); display: flex; flex-direction: column; justify-content: space-between; }
+.fim h2 { font-size: 88px; max-width: 900px; }
+.fim .olho { color: var(--mel); }
+.fim .contato { display: flex; gap: 48px; font-size: 22px; }
+</style></head>
+<body>
+<section class="slide capa">
+  <div class="esq">
+    <img src="../logo/timelabs-marca.svg" alt="TimeLabs">
+    <div><p class="olho" style="font-size:16px;margin-bottom:20px">Apresentação · dezembro de 2026</p><h1 class="display">A gente tira o trabalho repetitivo da sua equipe.</h1></div>
+    <p class="texto suave" style="font-size:18px">{{empresa.descricao}}</p>
+  </div>
+  <div class="azulejo"></div>
+</section>
+<section class="slide secao">
+  <div class="azulejo"></div>
+  <div class="caixa"><p class="olho" style="font-size:16px">Parte 2</p><h2 class="display">Como a gente trabalha</h2></div>
+</section>
+<section class="slide conteudo">
+  <div><p class="olho" style="font-size:16px;margin-bottom:18px">Do problema ao sistema no ar</p><h2 class="titulo">Quatro passos, com preço fechado em cada um.</h2><p class="texto suave" style="font-size:19px;margin-top:24px">Você conversa com quem constrói. Sem intermediário e sem pacote pronto.</p></div>
+  <div class="passos">
+    <div class="passo"><b>1</b><div><h3 class="subtitulo">Conversa</h3><p class="texto suave">30 minutos para entender o problema.</p></div></div>
+    <div class="passo"><b>2</b><div><h3 class="subtitulo">Diagnóstico</h3><p class="texto suave">Onde o tempo se perde e o que automatizar.</p></div></div>
+    <div class="passo"><b>3</b><div><h3 class="subtitulo">Construção</h3><p class="texto suave">Protótipo testado com dado real.</p></div></div>
+    <div class="passo"><b>4</b><div><h3 class="subtitulo">Acompanhamento</h3><p class="texto suave">Ajustes e suporte direto.</p></div></div>
+  </div>
+  <img class="marca-canto" src="../logo/timelabs-marca.svg" alt=""><span class="pag">3</span>
+</section>
+<section class="slide numeros">
+  <p class="olho" style="font-size:16px;margin-bottom:18px">Números</p>
+  <h2 class="titulo">Uma frase que diz o que o número significa.</h2>
+  <div class="linha-num">
+    <div><strong>4</strong><span>produtos próprios no ar</span></div>
+    <div><strong>3</strong><span>fundadores, todos no código</span></div>
+    <div><strong>30 min</strong><span>para a primeira conversa</span></div>
+  </div>
+  <img class="marca-canto" src="../logo/timelabs-marca.svg" alt=""><span class="pag">4</span>
+</section>
+<section class="slide fim">
+  <img src="../logo/timelabs-marca-clara.svg" alt="TimeLabs" style="height:40px;align-self:flex-start">
+  <div><p class="olho" style="font-size:16px;margin-bottom:20px">Próximo passo</p><h2 class="display">Vamos conversar 30 minutos?</h2></div>
+  <div class="contato"><span>{{empresa.email}}</span><span>{{empresa.whatsapp}}</span><span>{{empresa.site}}</span></div>
+</section>
+</body></html>

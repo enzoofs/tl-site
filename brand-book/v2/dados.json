@@ -1,0 +1,40 @@
+{
+  "_como_usar": "Edite este arquivo e rode: python3 src/gerar.py. Campo com PREENCHER sai marcado em amarelo nas peças.",
+  "empresa": {
+    "nome": "TimeLabs",
+    "frase": "A gente tira o trabalho repetitivo da sua equipe.",
+    "descricao": "IA e software sob encomenda · Belo Horizonte",
+    "site": "timelabs.com.br",
+    "email": "contato@timelabs.com.br",
+    "whatsapp": "(31) 99597-0472",
+    "instagram": "@timelabsbr",
+    "linkedin": "linkedin.com/company/timelabs",
+    "cidade": "Belo Horizonte, MG"
+  },
+  "pessoas": [
+    {
+      "id": "enzo",
+      "nome": "Enzo Ferraz",
+      "cargo": "Fundador e CEO",
+      "email": "enzo@timelabs.com.br",
+      "telefone": "(31) 99597-0472",
+      "foto": "../imagens/enzo.jpg"
+    },
+    {
+      "id": "francisco",
+      "nome": "Francisco Fonseca",
+      "cargo": "Co-fundador e COO",
+      "email": "PREENCHER",
+      "telefone": "PREENCHER",
+      "foto": "../imagens/francisco.jpg"
+    },
+    {
+      "id": "marcos",
+      "nome": "Marcos Paes",
+      "cargo": "Co-fundador e CTO",
+      "email": "PREENCHER",
+      "telefone": "PREENCHER",
+      "foto": "../imagens/marcos.jpg"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório de diagnóstico · TimeLabs</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="doc.css">
+<style>
+.numeros { grid-template-columns: repeat(3, 1fr); margin-top: 8mm; }
+.numeros .cartao strong { display: block; font-size: 30pt; font-weight: 800; font-stretch: 78%; letter-spacing: -0.03em; line-height: 1; }
+.numeros .cartao span { font-size: 8.5pt; color: var(--tinta-suave); display: block; margin-top: 2mm; }
+.barra { height: 4mm; background: var(--bege); border-radius: 999px; overflow: hidden; }
+.barra i { display: block; height: 100%; background: var(--mel); border-radius: 999px; }
+</style></head>
+<body>
+<section class="folha capa">
+  <div class="lado azulejo"></div>
+  <div class="miolo">
+    <img src="../logo/timelabs-marca.svg" alt="TimeLabs">
+    <div>
+      <p class="olho olho-doc">Relatório de diagnóstico</p>
+      <h1 class="display">Onde o tempo da equipe está indo</h1>
+    </div>
+    <div>
+      <dl class="meta-capa"><dt>Para</dt><dd>Cliente Exemplo Ltda.</dd><dt>Período</dt><dd>novembro de 2026</dd></dl>
+      <p class="aviso-modelo" style="margin-top:10mm">Modelo de documento. Todos os números são exemplos.</p>
+    </div>
+  </div>
+</section>
+<section class="folha">
+  <header class="cab"><img src="../logo/timelabs-marca.svg" alt="TimeLabs"><span class="suave">Diagnóstico · Cliente Exemplo</span></header>
+  <p class="olho olho-doc">Resumo</p>
+  <h1 class="titulo">Três tarefas somam 70% do retrabalho, e as três dá para automatizar.</h1>
+  <div class="grade numeros">
+    <div class="cartao"><strong>12 h</strong><span>por semana redigitando pedidos</span></div>
+    <div class="cartao"><strong>8%</strong><span>dos pedidos com algum erro de digitação</span></div>
+    <div class="cartao"><strong>2 dias</strong><span>do pedido à confirmação, em média</span></div>
+  </div>
+  <h2 class="subtitulo">Horas por semana, por tarefa</h2>
+  <table>
+    <tbody>
+      <tr><td style="width:55mm">Copiar pedidos para a planilha</td><td><div class="barra"><i style="width:100%"></i></div></td><td class="num">12 h</td></tr>
+      <tr><td>Conferir estoque à mão</td><td><div class="barra"><i style="width:58%"></i></div></td><td class="num">7 h</td></tr>
+      <tr><td>Responder "chegou meu pedido?"</td><td><div class="barra"><i style="width:42%"></i></div></td><td class="num">5 h</td></tr>
+      <tr><td>Relatório semanal</td><td><div class="barra"><i style="width:25%"></i></div></td><td class="num">3 h</td></tr>
+    </tbody>
+  </table>
+  <h2 class="subtitulo">O que recomendamos</h2>
+  <p class="texto">Começar pela leitura automática dos pedidos: é a tarefa que mais consome tempo e a que tem o retorno mais rápido. Conferência de estoque e respostas automáticas entram na segunda fase.</p>
+  <footer class="rod"><span>TimeLabs · {{empresa.site}}</span><span>2 / 2</span></footer>
+  <div class="faixa-pe azulejo"></div>
+</section>
+</body></html>
