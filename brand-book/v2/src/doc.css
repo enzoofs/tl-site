@@ -1,0 +1,31 @@
+/* Base dos documentos A4 (timbrado, proposta, relatório).
+   Cada .folha é uma página: cabeçalho e rodapé ficam dentro dela. */
+@page { size: A4; margin: 0; }
+.folha { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--papel); page-break-after: always; padding: 30mm 22mm 28mm; }
+.folha:last-child { page-break-after: auto; }
+.cab { position: absolute; top: 12mm; left: 22mm; right: 22mm; display: flex; justify-content: space-between; align-items: center; border-bottom: 0.3mm solid var(--linha); padding-bottom: 4mm; }
+.cab img { height: 6mm; }
+.cab span { font-size: 7.5pt; }
+.rod { position: absolute; bottom: 10mm; left: 22mm; right: 22mm; display: flex; justify-content: space-between; font-size: 7pt; color: var(--tinta-suave); }
+.faixa-pe { position: absolute; left: 0; right: 0; bottom: 0; height: 5mm; background-size: 5mm 5mm; }
+h1.titulo { font-size: 30pt; }
+h2.subtitulo { font-size: 15pt; margin: 9mm 0 3mm; }
+.folha .texto { font-size: 10pt; max-width: 150mm; }
+.folha .texto + .texto { margin-top: 3mm; }
+.olho-doc { font-size: 7.5pt; margin-bottom: 4mm; }
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 3mm; }
+th { text-align: left; font-weight: 600; font-size: 7pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mel-escuro); padding: 2.5mm 3mm; border-bottom: 0.4mm solid var(--tinta); }
+td { padding: 3mm; border-bottom: 0.3mm solid var(--linha); vertical-align: top; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; border-bottom: 0; border-top: 0.4mm solid var(--tinta); }
+.cartao { background: var(--branco); border: 0.3mm solid var(--linha); border-radius: 4mm; padding: 6mm; }
+.grade { display: grid; gap: 5mm; }
+.capa { padding: 0; display: grid; grid-template-columns: 62mm 1fr; }
+.capa .lado { background-size: 15mm 15mm; }
+.capa .miolo { padding: 22mm 18mm 18mm; display: flex; flex-direction: column; justify-content: space-between; }
+.capa .miolo > img { height: 8mm; align-self: flex-start; }
+.capa h1 { font-size: 40pt; margin-top: 4mm; }
+.meta-capa { display: grid; grid-template-columns: auto 1fr; gap: 2mm 6mm; font-size: 9pt; }
+.meta-capa dt { color: var(--tinta-suave); }
+.meta-capa dd { margin: 0; font-weight: 600; }
+.aviso-modelo { font-size: 7pt; color: var(--tinta-suave); border-left: 0.8mm solid var(--mel); padding-left: 3mm; }

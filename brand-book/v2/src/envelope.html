@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Envelope DL · TimeLabs</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Envelope DL: 220 × 110 mm (frente). Impressão sem sangria: a gráfica imprime o envelope pronto. */
+@page { size: 220mm 110mm; margin: 0; }
+.env { width: 220mm; height: 110mm; position: relative; background: var(--papel); }
+.remetente { position: absolute; left: 14mm; top: 12mm; }
+.remetente img { height: 9mm; display: block; margin-bottom: 4mm; }
+.remetente p { font-size: 7.5pt; line-height: 1.5; }
+.faixa { position: absolute; top: 0; right: 0; bottom: 0; width: 26mm; background-size: 13mm 13mm; }
+.destino { position: absolute; left: 92mm; top: 58mm; width: 95mm; border-top: 0.3mm solid var(--linha); padding-top: 3mm; }
+.destino p { font-size: 7pt; }
+</style></head>
+<body>
+  <section class="env">
+    <div class="remetente">
+      <img src="../logo/timelabs-marca.svg" alt="TimeLabs">
+      <p class="texto suave">{{empresa.cidade}}<br>{{empresa.email}} · {{empresa.site}}</p>
+    </div>
+    <div class="destino"><p class="olho">Destinatário</p></div>
+    <div class="faixa azulejo"></div>
+  </section>
+</body></html>

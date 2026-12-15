@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de marca TimeLabs</title>
+<meta name="claude:search" content="Manual de marca da TimeLabs, versão 2 (dezembro de 2026). Páginas em formato A4 deitado com logo, cores, tipografia, padrão de azulejo, fotos, componentes, produtos com selo de endosso e todas as aplicações: cartão de visita, papelaria, documentos, apresentação, redes sociais e assinatura de e-mail. Também chamado de brand book ou guia de identidade visual.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700..800&family=Barlow+Condensed:wght@800&family=Bungee&display=block">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Manual de marca: cada .pg é uma página A4 deitada (297 × 210 mm).
+   No PDF, uma página por folha. Na tela (página web), as páginas ficam
+   empilhadas e são reduzidas para caber na largura (script no fim). */
+@page { size: 297mm 210mm; margin: 0; }
+.pg { width: 297mm; height: 210mm; position: relative; overflow: hidden; background: var(--papel); page-break-after: always; padding: 20mm 22mm 18mm; }
+.pg:last-child { page-break-after: auto; }
+.pg > .num { position: absolute; right: 22mm; bottom: 9mm; font-size: 7.5pt; color: var(--tinta-suave); }
+.pg > .sec { position: absolute; left: 22mm; bottom: 9mm; font-size: 7.5pt; color: var(--tinta-suave); }
+.pg h1 { font-size: 34pt; max-width: 200mm; }
+.pg h2 { font-size: 13pt; }
+.pg .olho { font-size: 7.5pt; margin-bottom: 4mm; }
+.pg .texto { font-size: 9.5pt; }
+.pg .texto.grande { font-size: 12pt; max-width: 150mm; }
+.lead { margin-top: 5mm; max-width: 165mm; }
+.cols { display: grid; gap: 8mm; margin-top: 10mm; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: repeat(3, 1fr); }
+.c4 { grid-template-columns: repeat(4, 1fr); }
+.c6 { grid-template-columns: repeat(6, 1fr); }
+.box { background: var(--branco); border: 0.3mm solid var(--linha); border-radius: 5mm; padding: 6mm; }
+.box h2 { margin-bottom: 2mm; }
+.box .texto { font-size: 8.5pt; color: var(--tinta-suave); }
+.lista { margin: 0; padding: 0; list-style: none; font-size: 9pt; line-height: 1.5; }
+.lista li { padding: 1.8mm 0; border-bottom: 0.3mm solid var(--linha); }
+.lista li:last-child { border-bottom: 0; }
+.legenda { font-size: 7.5pt; color: var(--tinta-suave); margin-top: 2.5mm; }
+.vit { border-radius: 4mm; overflow: hidden; border: 0.3mm solid var(--linha); background: var(--branco); }
+.vit img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.palco { display: grid; place-items: center; border-radius: 5mm; }
+.palco img { display: block; }
+.escuro { background: var(--tinta); color: var(--papel); }
+.escuro .olho { color: var(--mel); }
+.escuro .suave, .escuro .texto.suave { color: #c9bfae; }
+/* A Bricolage não tem itálico: destaque com peso, nunca itálico falso */
+em, i { font-style: normal; }
+em { font-weight: 600; }
+.sim, .nao { font-size: 7pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.sim { color: #3d6b3a; } .nao { color: #a63a1e; }
+
+/* Capa e contracapa */
+.capa { padding: 0; display: grid; grid-template-columns: 1fr 120mm; }
+.capa .esq { padding: 22mm; display: flex; flex-direction: column; justify-content: space-between; }
+.capa .az { background-size: 24mm 24mm; }
+.capa h1 { font-size: 62pt; }
+
+/* Sumário */
+.sumario { columns: 3; column-gap: 12mm; margin-top: 12mm; font-size: 10pt; }
+.sumario div { break-inside: avoid; margin-bottom: 7mm; }
+.sumario b { display: block; font-size: 7.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mel-escuro); margin-bottom: 1.5mm; }
+.sumario span { display: flex; justify-content: space-between; border-bottom: 0.3mm solid var(--linha); padding: 1.3mm 0; }
+
+/* Cores */
+.amostra { border-radius: 5mm; overflow: hidden; border: 0.3mm solid var(--linha); background: var(--branco); }
+.amostra .cor { height: 30mm; }
+.amostra .dados { padding: 3.5mm 4mm; font-size: 7.5pt; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.amostra .dados strong { display: block; font-size: 10pt; margin-bottom: 1mm; }
+.proporcao { display: flex; height: 9mm; border-radius: 999px; overflow: hidden; margin-top: 8mm; border: 0.3mm solid var(--linha); }
+.proporcao div { display: grid; place-items: center; font-size: 7pt; font-weight: 600; }
+
+/* Tipografia */
+.amostra-tipo { border-top: 0.3mm solid var(--linha); padding: 4mm 0; display: grid; grid-template-columns: 52mm 1fr; gap: 6mm; align-items: baseline; }
+.amostra-tipo .rot { font-size: 7.5pt; color: var(--tinta-suave); line-height: 1.5; }
+
+/* Usos incorretos */
+.erro { height: 34mm; border-radius: 4mm; display: grid; place-items: center; background: var(--branco); border: 0.3mm solid var(--linha); overflow: hidden; }
+.erro img { height: 9mm; }
+
+/* Produtos */
+.produto { display: grid; grid-template-columns: 1fr 140mm; gap: 12mm; height: 100%; }
+.produto .vit { height: 120mm; }
+.paleta { display: flex; gap: 2.5mm; margin-top: 5mm; }
+.paleta span { flex: 1; height: 15mm; border-radius: 3mm; border: 0.3mm solid rgba(0,0,0,0.08); display: flex; align-items: flex-end; padding: 1.5mm 2mm; font-size: 6.5pt; font-weight: 600; }
+.ficha { margin-top: 5mm; display: grid; grid-template-columns: 26mm 1fr; gap: 1.8mm 4mm; font-size: 8.5pt; }
+.ficha dt { color: var(--tinta-suave); }
+.ficha dd { margin: 0; }
+
+/* Na tela (página web): fundo, sombra e navegação */
+@media screen {
+  html { background: #e4ddcb; }
+  body { background: #e4ddcb; padding: 64px 0 40px; }
+  .pg { zoom: var(--z, 1); margin: 0 auto 24px; box-shadow: 0 2px 18px rgba(43,37,32,0.14); }
+  .barra-web { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: var(--tinta); color: var(--papel); display: flex; align-items: center; gap: 18px; padding: 10px max(16px, 3vw); overflow-x: auto; white-space: nowrap; font-size: 14px; }
+  .barra-web img { height: 18px; flex: none; }
+  .barra-web a { color: var(--papel); text-decoration: none; opacity: 0.8; padding: 8px 2px; flex: none; }
+  .barra-web a:hover, .barra-web a:focus-visible { opacity: 1; text-decoration: underline; text-decoration-color: var(--mel); }
+}
+@media print { .barra-web { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="barra-web" aria-label="Seções do manual">
+  <img src="../logo/timelabs-marca-clara.svg" alt="TimeLabs">
+  <a href="#essencia">Essência</a><a href="#logo">Logo</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#azulejo">Azulejo</a><a href="#imagens">Imagens</a><a href="#produtos">Produtos</a><a href="#aplicacoes">Aplicações</a><a href="#arquivos">Arquivos</a>
+</nav>
+
+<!-- 1 · Capa -->
+<section class="pg capa">
+  <div class="esq">
+    <img src="../logo/timelabs-marca.svg" alt="TimeLabs" style="height:13mm;align-self:flex-start">
+    <div>
+      <p class="olho" style="font-size:9pt">Manual de marca · versão 2</p>
+      <h1 class="display">Como a TimeLabs aparece no mundo.</h1>
+    </div>
+    <p class="texto suave">Dezembro de 2026 · substitui a versão 1 (amarelo #F5C842 e Inter)</p>
+  </div>
+  <div class="az azulejo"></div>
+</section>
+
+<!-- 2 · Sumário -->
+<section class="pg">
+  <p class="olho">Sumário</p>
+  <h1 class="titulo">Tudo o que precisa para usar a marca sem perguntar.</h1>
+  <div class="sumario">
+    <div><b>Base</b><span>Essência<i>3</i></span><span>Tom de voz<i>4</i></span></div>
+    <div><b>Logo</b><span>A marca<i>5</i></span><span>Respiro e tamanho mínimo<i>6</i></span><span>Versões e símbolo<i>7</i></span><span>Usos incorretos<i>8</i></span></div>
+    <div><b>Sistema visual</b><span>Cores<i>9</i></span><span>Tipografia<i>10</i></span><span>Azulejo<i>11</i></span><span>Fotos e prints<i>12</i></span><span>Componentes<i>13</i></span></div>
+    <div><b>Produtos</b><span>Arquitetura de marca<i>14</i></span><span>Selo de endosso<i>15</i></span><span>Grifo<i>16</i></span><span>Seu Bloco<i>17</i></span><span>Na Régua<i>18</i></span><span>Gerador de Conteúdo<i>19</i></span><span>Produto novo<i>20</i></span></div>
+    <div><b>Aplicações</b><span>Cartão e crachá<i>21</i></span><span>Papelaria<i>22</i></span><span>Documentos<i>23</i></span><span>Apresentação<i>24</i></span><span>Redes sociais<i>25</i></span><span>Assinatura de e-mail<i>26</i></span></div>
+    <div><b>Entrega</b><span>Arquivos e como gerar<i>27</i></span></div>
+  </div>
+  <span class="num">2</span>
+</section>
+
+<!-- 3 · Essência -->
+<section class="pg" id="essencia">
+  <p class="olho">Essência</p>
+  <h1 class="display" style="font-size:44pt;max-width:230mm">A gente tira o trabalho repetitivo da sua equipe.</h1>
+  <p class="texto grande lead">A TimeLabs é uma consultoria de IA e software sob encomenda de Belo Horizonte. Três fundadores que escrevem o código, conversam direto com o cliente e entregam por etapa, com preço fechado.</p>
+  <div class="cols c3">
+    <div class="box"><h2 class="subtitulo">Devolver tempo</h2><p class="texto">O resultado que vendemos é hora de volta na semana da equipe. Todo material deve deixar isso claro.</p></div>
+    <div class="box"><h2 class="subtitulo">Por escrito</h2><p class="texto">Proposta, prazo e preço sempre escritos. A marca é clara como um contrato bem feito, sem letra miúda.</p></div>
+    <div class="box"><h2 class="subtitulo">Feito à mão, em BH</h2><p class="texto">O azulejo vem da arquitetura mineira: trabalho artesanal que se repete com precisão. É isso que a automação faz.</p></div>
+  </div>
+  <span class="sec">Base</span><span class="num">3</span>
+</section>
+
+<!-- 4 · Tom de voz -->
+<section class="pg">
+  <p class="olho">Tom de voz</p>
+  <h1 class="titulo">Fala como quem vai construir, não como quem vai vender.</h1>
+  <div class="cols c2">
+    <div>
+      <p class="sim">Fala assim</p>
+      <ul class="lista" style="margin-top:2mm">
+        <li>"A gente tira o trabalho repetitivo da sua equipe."</li>
+        <li>"Hoje vocês gastam 12 horas por semana redigitando pedidos."</li>
+        <li>"Preço fechado, pago por etapa entregue."</li>
+        <li>"Você conversa com quem constrói."</li>
+        <li>Primeira pessoa do plural ("a gente"), frases curtas, número concreto.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="nao">Não fala assim</p>
+      <ul class="lista" style="margin-top:2mm">
+        <li>"Soluções inovadoras de transformação digital."</li>
+        <li>"Potencialize sua jornada com inteligência artificial de ponta."</li>
+        <li>"Sinergia, disrupção, ecossistema, alavancar."</li>
+        <li>Promessa sem número ("muito mais produtividade").</li>
+        <li>Custo de IA por uso, tokens ou jargão técnico para o cliente final.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="sec">Base</span><span class="num">4</span>
+</section>
+
+<!-- 5 · A marca -->
+<section class="pg" id="logo">
+  <p class="olho">Logo · a marca</p>
+  <h1 class="titulo">O pingo do i é um favo de mel.</h1>
+  <div class="cols" style="grid-template-columns:1.6fr 1fr;align-items:stretch">
+    <div class="palco box" style="height:110mm"><img src="../logo/timelabs-marca.svg" alt="TimeLabs" style="width:150mm"></div>
+    <div>
+      <ul class="lista">
+        <li><strong>Escrita:</strong> "timeLabs", com o L maiúsculo. No texto corrido, o nome da empresa é "TimeLabs".</li>
+        <li><strong>Letra:</strong> Bricolage Grotesque ExtraBold, largura condensada. Convertida em desenho: o arquivo não depende de fonte instalada.</li>
+        <li><strong>Hexágono:</strong> mel #E0B03A no lugar do pingo do i. É o único ponto de cor da marca.</li>
+        <li><strong>Nunca</strong> redigite o logo com a fonte. Use sempre os arquivos da pasta <em>logo/</em>.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="sec">Logo</span><span class="num">5</span>
+</section>
+
+<!-- 6 · Respiro e tamanho mínimo -->
+<section class="pg">
+  <p class="olho">Logo · respiro e tamanho mínimo</p>
+  <h1 class="titulo">Deixe a marca respirar.</h1>
+  <div class="cols c2" style="align-items:start">
+    <div>
+      <div class="palco box" style="height:80mm;padding:0">
+        <div style="padding:10mm;outline:0.4mm dashed var(--mel-escuro);outline-offset:-0.2mm;background:repeating-linear-gradient(45deg,transparent 0 2mm,rgba(224,176,58,0.12) 2mm 4mm)">
+          <div style="background:var(--branco)"><img src="../logo/timelabs-marca.svg" alt="" style="width:100mm"></div>
+        </div>
+      </div>
+      <p class="legenda">Respiro mínimo em volta: a altura do "L" dividida por dois, nos quatro lados. Nenhum texto, borda ou imagem entra nessa área.</p>
+    </div>
+    <div>
+      <div class="box" style="display:flex;align-items:flex-end;gap:12mm;height:80mm">
+        <div><img src="../logo/timelabs-marca.svg" alt="" style="width:20mm;display:block"><p class="legenda">20 mm impresso<br>96 px na tela</p></div>
+        <div><img src="../logo/timelabs-simbolo.svg" alt="" style="width:6mm;display:block"><p class="legenda">símbolo<br>6 mm · 16 px</p></div>
+      </div>
+      <p class="legenda">Abaixo de 20 mm (ou 96 px) de largura, use o símbolo no lugar da marca. O símbolo aguenta até 16 px, o tamanho de um favicon.</p>
+    </div>
+  </div>
+  <span class="sec">Logo</span><span class="num">6</span>
+</section>
+
+<!-- 7 · Versões e símbolo -->
+<section class="pg">
+  <p class="olho">Logo · versões e símbolo</p>
+  <h1 class="titulo">Uma marca, quatro fundos.</h1>
+  <div class="cols c4" style="gap:5mm">
+    <div><div class="palco" style="height:42mm;background:var(--papel);border:0.3mm solid var(--linha)"><img src="../logo/timelabs-marca.svg" alt="" style="width:50mm"></div><p class="legenda"><strong>Principal.</strong> Sobre papel, bege ou branco.</p></div>
+    <div><div class="palco" style="height:42mm;background:var(--tinta)"><img src="../logo/timelabs-marca-clara.svg" alt="" style="width:50mm"></div><p class="legenda"><strong>Clara.</strong> Sobre tinta ou foto escura.</p></div>
+    <div><div class="palco" style="height:42mm;background:var(--mel)"><img src="../logo/timelabs-marca-mono-tinta.svg" alt="" style="width:50mm"></div><p class="legenda"><strong>Sobre mel.</strong> Tudo em tinta, hexágono incluído.</p></div>
+    <div><div class="palco" style="height:42mm;background:var(--branco);border:0.3mm solid var(--linha)"><img src="../logo/timelabs-marca-mono-tinta.svg" alt="" style="width:50mm"></div><p class="legenda"><strong>Uma cor.</strong> Carimbo, gravação, fax, nota fiscal.</p></div>
+  </div>
+  <div class="cols" style="grid-template-columns:auto auto auto 1fr;gap:6mm;align-items:center;margin-top:9mm">
+    <img src="../logo/timelabs-simbolo.svg" alt="" style="width:26mm">
+    <img src="../logo/timelabs-simbolo-claro.svg" alt="" style="width:26mm;border:0.3mm solid var(--linha);border-radius:5.7mm">
+    <img src="../logo/timelabs-simbolo-mel.svg" alt="" style="width:26mm">
+    <p class="texto"><strong>Símbolo.</strong> O "i" da marca num quadrado de cantos arredondados. Para avatar de rede social, favicon, ícone de app e espaços pequenos. Nunca junto da marca completa na mesma peça.</p>
+  </div>
+  <span class="sec">Logo</span><span class="num">7</span>
+</section>
+
+<!-- 8 · Usos incorretos -->
+<section class="pg">
+  <p class="olho">Logo · usos incorretos</p>
+  <h1 class="titulo">Seis jeitos de estragar a marca.</h1>
+  <div class="cols c3" style="gap:5mm">
+    <div><div class="erro"><img src="../logo/timelabs-marca.svg" alt="" style="transform:scaleX(1.45)"></div><p class="legenda"><span class="nao">Não</span> esticar ou achatar.</p></div>
+    <div><div class="erro"><img src="../logo/timelabs-marca.svg" alt="" style="transform:rotate(-12deg)"></div><p class="legenda"><span class="nao">Não</span> girar.</p></div>
+    <div><div class="erro"><img src="../logo/timelabs-marca.svg" alt="" style="filter:hue-rotate(160deg) saturate(3)"></div><p class="legenda"><span class="nao">Não</span> trocar as cores.</p></div>
+    <div><div class="erro azulejo" style="background-size:12mm 12mm"><img src="../logo/timelabs-marca.svg" alt=""></div><p class="legenda"><span class="nao">Não</span> aplicar direto sobre o azulejo: use uma caixa de papel.</p></div>
+    <div><div class="erro"><img src="../logo/timelabs-marca.svg" alt="" style="filter:drop-shadow(1.2mm 1.2mm 0.6mm rgba(0,0,0,0.5))"></div><p class="legenda"><span class="nao">Não</span> pôr sombra, contorno ou brilho.</p></div>
+    <div><div class="erro"><span style="font-family:Georgia,serif;font-size:22pt">TimeLabs</span></div><p class="legenda"><span class="nao">Não</span> redigitar com outra fonte.</p></div>
+  </div>
+  <span class="sec">Logo</span><span class="num">8</span>
+</section>
+
+<!-- 9 · Cores -->
+<section class="pg" id="cores">
+  <p class="olho">Cores</p>
+  <h1 class="titulo">Papel e tinta fazem o trabalho. O mel só aponta.</h1>
+  <div class="cols c6" style="gap:4mm;margin-top:8mm">
+    <div class="amostra"><div class="cor" style="background:#2B2520"></div><div class="dados"><strong>Tinta</strong>#2B2520<br>RGB 43 37 32<br>CMYK 0 14 26 83</div></div>
+    <div class="amostra"><div class="cor" style="background:#FAF8F2"></div><div class="dados"><strong>Papel</strong>#FAF8F2<br>RGB 250 248 242<br>CMYK 0 1 3 2</div></div>
+    <div class="amostra"><div class="cor" style="background:#EFE9DA"></div><div class="dados"><strong>Bege</strong>#EFE9DA<br>RGB 239 233 218<br>CMYK 0 3 9 6</div></div>
+    <div class="amostra"><div class="cor" style="background:#E0B03A"></div><div class="dados"><strong>Mel</strong>#E0B03A<br>RGB 224 176 58<br>CMYK 0 21 74 12</div></div>
+    <div class="amostra"><div class="cor" style="background:#8A5F0A"></div><div class="dados"><strong>Mel escuro</strong>#8A5F0A<br>RGB 138 95 10<br>CMYK 0 31 93 46</div></div>
+    <div class="amostra"><div class="cor" style="background:#6B6258"></div><div class="dados"><strong>Tinta suave</strong>#6B6258<br>RGB 107 98 88<br>CMYK 0 8 18 58</div></div>
+  </div>
+  <div class="proporcao">
+    <div style="flex:55;background:var(--papel)">Papel 55%</div>
+    <div style="flex:25;background:var(--tinta);color:var(--papel)">Tinta 25%</div>
+    <div style="flex:13;background:var(--bege)">Bege 13%</div>
+    <div style="flex:7;background:var(--mel)">Mel 7%</div>
+  </div>
+  <div class="cols c3" style="margin-top:7mm;gap:6mm">
+    <p class="texto"><strong>Texto:</strong> sempre tinta sobre papel (contraste 14:1) ou papel sobre tinta. Texto secundário em tinta suave.</p>
+    <p class="texto"><strong>Mel</strong> não serve para texto sobre papel (contraste baixo). Para rótulos e destaques em texto, use mel escuro.</p>
+    <p class="texto"><strong>Impressão:</strong> os valores CMYK são conversão de referência. Peça prova de cor à gráfica, principalmente do mel.</p>
+  </div>
+  <span class="sec">Sistema visual</span><span class="num">9</span>
+</section>
+
+<!-- 10 · Tipografia -->
+<section class="pg" id="tipografia">
+  <p class="olho">Tipografia</p>
+  <h1 class="titulo">Uma família só: Bricolage Grotesque.</h1>
+  <div style="margin-top:7mm">
+    <div class="amostra-tipo"><div class="rot"><strong>Título</strong><br>ExtraBold 800 · largura 78%<br>espaço entre letras −2%</div><p class="display" style="font-size:34pt">Devolvemos tempo.</p></div>
+    <div class="amostra-tipo"><div class="rot"><strong>Subtítulo</strong><br>Bold 700 · largura 88%</div><p class="subtitulo" style="font-size:16pt">Você conversa com quem constrói.</p></div>
+    <div class="amostra-tipo"><div class="rot"><strong>Rótulo</strong><br>SemiBold 600 · maiúsculas<br>espaço entre letras +8% · mel escuro</div><p class="olho" style="font-size:9pt;margin:0">IA e software sob encomenda</p></div>
+    <div class="amostra-tipo"><div class="rot"><strong>Texto</strong><br>Regular 400 · largura 100%<br>entrelinha 1,55</div><p class="texto" style="font-size:11pt;max-width:160mm">Os pedidos chegam por WhatsApp e e-mail, são copiados à mão para a planilha e depois para o sistema de estoque. A gente automatiza o caminho inteiro.</p></div>
+  </div>
+  <p class="legenda" style="margin-top:4mm">Licença SIL Open Font License: gratuita, pode embutir em PDF, site e app. Arquivos em <em>fontes/</em> ou em fonts.google.com. Onde não dá para escolher a fonte (e-mail, Word de terceiros), use Arial.</p>
+  <span class="sec">Sistema visual</span><span class="num">10</span>
+</section>
+
+<!-- 11 · Azulejo -->
+<section class="pg" id="azulejo" style="display:grid;grid-template-columns:1fr 120mm;gap:12mm">
+  <div>
+    <p class="olho">Azulejo</p>
+    <h1 class="titulo">O padrão que se repete com precisão.</h1>
+    <ul class="lista" style="margin-top:7mm">
+      <li>Um ladrilho quadrado: duas ondas cruzadas, um círculo no centro e quatro nos cantos.</li>
+      <li>Sempre tinta (#2B2520) com linhas bege (#EFE9DA). Não existe azulejo em outras cores.</li>
+      <li>Use em faixas, laterais e fundos de capa. Nunca atrás de texto corrido.</li>
+      <li>Texto ou logo por cima só dentro de uma caixa de papel com cantos arredondados.</li>
+      <li>Tamanho do ladrilho: 10 a 24 mm no impresso, 72 a 135 px na tela.</li>
+      <li>Arquivo: <em>logo/timelabs-azulejo.svg</em> (um ladrilho; repita lado a lado).</li>
+    </ul>
+  </div>
+  <div class="azulejo" style="margin:-20mm -22mm -18mm 0;background-size:30mm 30mm;display:grid;place-items:center">
+    <div style="background:var(--papel);border-radius:5mm;padding:7mm 9mm"><img src="../logo/timelabs-marca.svg" alt="" style="height:10mm;display:block"></div>
+  </div>
+  <span class="sec">Sistema visual</span><span class="num" style="color:var(--papel)">11</span>
+</section>
+
+<!-- 12 · Fotos e prints -->
+<section class="pg" id="imagens">
+  <p class="olho">Fotos e prints</p>
+  <h1 class="titulo">Gente em preto e branco, produto de verdade.</h1>
+  <div class="cols" style="grid-template-columns:repeat(3,34mm) 1fr;gap:5mm;margin-top:8mm">
+    <div class="vit" style="height:44mm"><img src="../imagens/enzo.jpg" alt="Enzo Ferraz" style="filter:grayscale(1)"></div>
+    <div class="vit" style="height:44mm"><img src="../imagens/francisco.jpg" alt="Francisco Fonseca" style="filter:grayscale(1)"></div>
+    <div class="vit" style="height:44mm"><img src="../imagens/marcos.jpg" alt="Marcos Paes" style="filter:grayscale(1)"></div>
+    <div class="vit" style="height:44mm"><img src="../imagens/seubloco-telas.webp" alt="Telas do Seu Bloco"></div>
+  </div>
+  <div class="cols c2" style="gap:10mm;margin-top:7mm">
+    <div><p class="sim">Faça</p><ul class="lista" style="margin-top:1.5mm">
+      <li>Retratos em preto e branco, fundo neutro, luz natural. No site ganham cor ao passar o mouse.</li>
+      <li>Print de tela real, com dados de demonstração, <strong>preenchendo o quadro inteiro</strong>.</li>
+      <li>Telas de celular em trio, lado a lado, cortadas para encher o quadro.</li>
+      <li>Quadros com cantos de 20 px (5 mm) e borda fina #E6E0D0.</li>
+    </ul></div>
+    <div><p class="nao">Não faça</p><ul class="lista" style="margin-top:1.5mm">
+      <li>Celular solto no meio do quadro com sobra de fundo dos lados.</li>
+      <li>Dados reais de cliente em print. Use sempre conta de demonstração.</li>
+      <li>Banco de imagem genérico (aperto de mão, robô, cérebro brilhante).</li>
+      <li>Mockup 3D, sombra pesada ou tela inclinada.</li>
+    </ul></div>
+  </div>
+  <span class="sec">Sistema visual</span><span class="num">12</span>
+</section>
+
+<!-- 13 · Componentes -->
+<section class="pg">
+  <p class="olho">Componentes</p>
+  <h1 class="titulo">As peças que o site, os documentos e os slides reaproveitam.</h1>
+  <div class="cols c3" style="margin-top:9mm">
+    <div class="box"><h2 class="subtitulo">Botões</h2><div style="display:flex;flex-direction:column;gap:3mm;align-items:flex-start;margin-top:4mm;font-size:10pt"><span class="botao">Agendar conversa</span><span class="botao botao-mel">Ver projetos</span><span class="botao botao-claro">Saiba mais</span></div><p class="texto" style="margin-top:4mm">Sempre pílula (cantos totalmente redondos), SemiBold 600. Um botão principal por tela.</p></div>
+    <div class="box"><h2 class="subtitulo">Selos</h2><div style="display:flex;flex-wrap:wrap;gap:2mm;margin-top:4mm;font-size:7pt"><span class="selo selo-mel">No ar</span><span class="selo">Em teste</span><span class="selo">Sob encomenda</span></div><p class="texto" style="margin-top:4mm">Status de projeto e categoria. Mel só para o que está no ar.</p></div>
+    <div class="box"><h2 class="subtitulo">Cartão</h2><div style="background:var(--papel);border:0.3mm solid var(--linha);border-radius:5mm;padding:4mm;margin-top:4mm"><p class="olho" style="font-size:6.5pt;margin-bottom:1.5mm">Automação</p><p class="subtitulo" style="font-size:11pt">Pedidos sem redigitar</p><p class="texto suave" style="font-size:8pt;margin-top:1mm">Do WhatsApp ao estoque.</p></div><p class="texto" style="margin-top:4mm">Fundo branco, borda #E6E0D0, cantos de 20 px. Sem sombra e sem faixa colorida lateral.</p></div>
+  </div>
+  <span class="sec">Sistema visual</span><span class="num">13</span>
+</section>
+
+<!-- 14 · Arquitetura -->
+<section class="pg" id="produtos">
+  <p class="olho">Produtos · arquitetura de marca</p>
+  <h1 class="titulo">Cada produto tem nome e cor própria. A TimeLabs assina embaixo.</h1>
+  <p class="texto grande lead">Modelo de marca própria com endosso. O produto fala com o seu público do jeito dele; o selo "um produto TimeLabs" mostra quem está por trás e leva a confiança de um produto para o outro.</p>
+  <div class="cols c4" style="gap:5mm">
+    <div class="box" style="background:#EEF0EE;border-color:#d7dcd8"><p style="font-family:Archivo,var(--fonte);font-weight:780;font-size:18pt;color:#0F1211;margin:0">Grifo</p><p class="texto" style="color:#424a46">Radar de visibilidade nas IAs para agências.</p><span style="display:block;width:8mm;height:8mm;border-radius:50%;background:#C2471F;margin-top:4mm"></span></div>
+    <div class="box" style="background:#F5F0E6;border-color:#e4dccb"><p style="font-family:Bungee,var(--fonte);font-weight:800;font-size:16pt;color:#7C3AED;margin:0;text-transform:uppercase">Seu Bloco</p><p class="texto" style="color:#8a8175">Guia de blocos de Carnaval de BH.</p><span style="display:block;width:8mm;height:8mm;border-radius:50%;background:#C6F135;margin-top:4mm"></span></div>
+    <div class="box" style="background:#111214;border-color:#111214"><p style="font-family:'Barlow Condensed',var(--fonte);font-weight:800;font-stretch:75%;font-size:18pt;color:#F4F4F2;margin:0;text-transform:uppercase">Na Régua</p><p class="texto" style="color:#A9ADB4">Controle de ganhos para motorista de app.</p><span style="display:block;width:8mm;height:8mm;border-radius:50%;background:#FF6A13;margin-top:4mm"></span></div>
+    <div class="box"><p class="subtitulo" style="font-size:16pt">Gerador de Conteúdo</p><p class="texto">Posts com a marca de cada cliente, com aprovação.</p><span style="display:block;width:8mm;height:8mm;border-radius:50%;background:conic-gradient(#E0B03A 0 25%,#C2471F 0 50%,#7C3AED 0 75%,#2B2520 0);margin-top:4mm"></span></div>
+  </div>
+  <span class="sec">Produtos</span><span class="num">14</span>
+</section>
+
+<!-- 15 · Selo de endosso -->
+<section class="pg">
+  <p class="olho">Produtos · selo de endosso</p>
+  <h1 class="titulo">"um produto TimeLabs"</h1>
+  <div class="cols" style="grid-template-columns:1.1fr 1fr;align-items:start">
+    <div>
+      <div class="palco box" style="height:36mm"><img src="../logo/timelabs-endosso.svg" alt="um produto TimeLabs" style="width:95mm"></div>
+      <div class="palco" style="height:36mm;margin-top:4mm;background:#111214"><img src="../logo/timelabs-endosso-claro.svg" alt="" style="width:95mm"></div>
+      <p class="legenda">Arquivos: <em>logo/timelabs-endosso.svg</em> e <em>timelabs-endosso-claro.svg</em>.</p>
+    </div>
+    <ul class="lista">
+      <li><strong>Onde:</strong> rodapé do site e do app, tela de login, final de vídeo, contracapa de material e página da loja de apps.</li>
+      <li><strong>Tamanho:</strong> sempre menor que a marca do produto. Na tela, a palavra "timeLabs" com pelo menos 12 px de altura.</li>
+      <li><strong>Cor:</strong> versão em tinta sobre fundo claro e a clara sobre fundo escuro. O hexágono continua mel nas duas.</li>
+      <li><strong>Separado:</strong> nunca colado na marca do produto. Fica num canto próprio, com respiro.</li>
+      <li><strong>O produto não herda</strong> o azulejo, o mel nem a Bricolage. A TimeLabs aparece só no selo.</li>
+      <li><strong>Exceção:</strong> no Gerador de Conteúdo, o selo fica só na área do cliente (login e rodapé), nunca nos posts publicados.</li>
+    </ul>
+  </div>
+  <span class="sec">Produtos</span><span class="num">15</span>
+</section>
+
+<!-- 16 · Grifo -->
+<section class="pg">
+  <div class="produto">
+    <div>
+      <p class="olho">Produto · Grifo</p>
+      <h1 class="titulo" style="font-family:Archivo,var(--fonte);letter-spacing:-0.01em">Grifo</h1>
+      <p class="texto grande" style="margin-top:4mm">Mostra se as IAs (ChatGPT, Gemini, Perplexity) indicam a empresa do cliente e o que fazer para aparecer mais. Para agências e pequenas empresas.</p>
+      <div class="paleta"><span style="background:#EEF0EE">#EEF0EE</span><span style="background:#0F1211;color:#edf0ee">#0F1211</span><span style="background:#C2471F;color:#fff">#C2471F</span><span style="background:#566059;color:#fff">#566059</span></div>
+      <dl class="ficha"><dt>Fontes</dt><dd>Archivo (interface e títulos) · Fragment Mono (dados e horários)</dd><dt>Cor da marca</dt><dd>Tijolo #C2471F (claro) · #F08C64 (escuro)</dd><dt>Tom</dt><dd>Instrumento de medição: sóbrio, preciso, sem exagero</dd><dt>Endosso</dt><dd>Rodapé do portal e dos relatórios em PDF</dd></dl>
+    </div>
+    <div class="vit" style="height:150mm"><img src="../imagens/grifo-radar.webp" alt="Radar do Grifo"></div>
+  </div>
+  <span class="sec">Produtos</span><span class="num">16</span>
+</section>
+
+<!-- 17 · Seu Bloco -->
+<section class="pg">
+  <div class="produto">
+    <div>
+      <p class="olho">Produto · Seu Bloco</p>
+      <h1 class="titulo" style="font-family:Bungee,var(--fonte);text-transform:uppercase;color:#7C3AED">Seu Bloco</h1>
+      <p class="texto grande" style="margin-top:4mm">Guia dos blocos de Carnaval de Belo Horizonte: busca por dia, bairro e estilo, com planilhas para o folião montar o roteiro.</p>
+      <div class="paleta"><span style="background:#F5F0E6">#F5F0E6</span><span style="background:#7C3AED;color:#fff">#7C3AED</span><span style="background:#C6F135">#C6F135</span><span style="background:#161616;color:#fff">#161616</span></div>
+      <dl class="ficha"><dt>Fontes</dt><dd>Bungee (títulos, sempre maiúsculas) · Manrope (texto)</dd><dt>Cor da marca</dt><dd>Violeta #7C3AED com lima #C6F135 de destaque</dd><dt>Tom</dt><dd>Festa, rua, informal, direto ao ponto</dd><dt>Endosso</dt><dd>Rodapé do site e tela "sobre"</dd></dl>
+    </div>
+    <div class="vit" style="height:150mm"><img src="../imagens/seubloco-telas.webp" alt="Telas do Seu Bloco"></div>
+  </div>
+  <span class="sec">Produtos</span><span class="num">17</span>
+</section>
+
+<!-- 18 · Na Régua -->
+<section class="pg">
+  <div class="produto">
+    <div>
+      <p class="olho">Produto · Na Régua</p>
+      <h1 class="titulo" style="font-family:'Barlow Condensed',var(--fonte);text-transform:uppercase">Na Régua</h1>
+      <p class="texto grande" style="margin-top:4mm">App Android para motorista de aplicativo saber quanto ganhou de verdade por hora e por quilômetro, e se a corrida vale a pena.</p>
+      <div class="paleta"><span style="background:#111214;color:#F4F4F2">#111214</span><span style="background:#FF6A13">#FF6A13</span><span style="background:#F4F4F2">#F4F4F2</span><span style="background:#30343B;color:#F4F4F2">#30343B</span></div>
+      <dl class="ficha"><dt>Fontes</dt><dd>Barlow Condensed 600–800 (títulos, números) · Barlow (texto)</dd><dt>Cor da marca</dt><dd>Laranja placa #FF6A13. Texto sobre laranja sempre preto</dd><dt>Tom</dt><dd>Estrada, número grande, leitura em um segundo</dd><dt>Endosso</dt><dd>Tela "sobre", página da Play Store e site</dd></dl>
+    </div>
+    <div class="vit" style="height:150mm"><img src="../imagens/naregua-telas.webp" alt="Telas do Na Régua"></div>
+  </div>
+  <span class="sec">Produtos</span><span class="num">18</span>
+</section>
+
+<!-- 19 · Gerador -->
+<section class="pg">
+  <div class="produto">
+    <div>
+      <p class="olho">Produto · Gerador de Conteúdo</p>
+      <h1 class="titulo">Gerador de Conteúdo</h1>
+      <p class="texto grande" style="margin-top:4mm">Cria posts para redes sociais com a identidade de cada cliente e passa por aprovação antes de publicar.</p>
+      <dl class="ficha" style="margin-top:6mm"><dt>Marca</dt><dd>Não tem cor própria: cada cliente vê a própria marca (cores, fonte, logo) na interface e nos posts</dd><dt>Interface</dt><dd>Neutra, em tinta e papel, para não competir com a marca do cliente</dd><dt>Tom</dt><dd>O do cliente. A TimeLabs não aparece no conteúdo</dd><dt>Endosso</dt><dd>Só no login e no rodapé da área do cliente</dd></dl>
+      <p class="legenda" style="margin-top:5mm">Nos materiais de venda, mostre só marcas de demonstração. Nunca cliente real sem autorização por escrito.</p>
+    </div>
+    <div class="vit" style="height:150mm"><img src="../imagens/gerador-aprovacao.webp" alt="Tela de aprovação do Gerador de Conteúdo"></div>
+  </div>
+  <span class="sec">Produtos</span><span class="num">19</span>
+</section>
+
+<!-- 20 · Produto novo -->
+<section class="pg">
+  <p class="olho">Produtos · produto novo</p>
+  <h1 class="titulo">Antes de lançar um produto, responda estas seis perguntas.</h1>
+  <div class="cols c3" style="gap:5mm">
+    <div class="box"><h2 class="subtitulo">1. Nome</h2><p class="texto">Curto, em português, fácil de falar no telefone. Confira domínio .com.br e @ no Instagram livres.</p></div>
+    <div class="box"><h2 class="subtitulo">2. Uma cor</h2><p class="texto">Uma cor de marca que não seja o mel e que não repita a de outro produto (tijolo, violeta, laranja já são usados).</p></div>
+    <div class="box"><h2 class="subtitulo">3. Uma fonte</h2><p class="texto">Do Google Fonts, licença livre. Se não houver motivo forte, use Bricolage com outro peso e cor.</p></div>
+    <div class="box"><h2 class="subtitulo">4. Símbolo</h2><p class="texto">Quadrado de cantos arredondados que funcione em 16 px. Teste como favicon e ícone de app.</p></div>
+    <div class="box"><h2 class="subtitulo">5. Endosso</h2><p class="texto">Selo "um produto TimeLabs" no rodapé, login e loja de apps (página 15).</p></div>
+    <div class="box"><h2 class="subtitulo">6. Página no site</h2><p class="texto">Cartão em timelabs.com.br/projetos com print real, preenchendo o quadro, e selo de status.</p></div>
+  </div>
+  <span class="sec">Produtos</span><span class="num">20</span>
+</section>
+
+<!-- 21 · Cartão e crachá -->
+<section class="pg" id="aplicacoes">
+  <p class="olho">Aplicações · cartão de visita e crachá</p>
+  <h1 class="titulo">Frente limpa, verso de azulejo.</h1>
+  <div class="cols" style="grid-template-columns:1fr 1fr 56mm;gap:6mm;align-items:start">
+    <div><img src="previas/cartao-frente.png" alt="Frente do cartão" style="width:100%;border-radius:2mm;box-shadow:0 0.5mm 3mm rgba(0,0,0,0.15)"><p class="legenda">Frente: marca, nome, cargo, e-mail, telefone e site.</p></div>
+    <div><img src="previas/cartao-verso.png" alt="Verso do cartão" style="width:100%;border-radius:2mm;box-shadow:0 0.5mm 3mm rgba(0,0,0,0.15)"><p class="legenda">Verso: azulejo com a marca numa caixa de papel.</p></div>
+    <div><img src="previas/cracha.png" alt="Crachá" style="width:100%;border-radius:2mm;box-shadow:0 0.5mm 3mm rgba(0,0,0,0.15)"><p class="legenda">Crachá 54 × 86 mm.</p></div>
+  </div>
+  <ul class="lista" style="margin-top:4mm;max-width:190mm">
+    <li><strong>Cartão:</strong> 90 × 50 mm, arquivo com 3 mm de sangria (96 × 56 mm). Papel couché fosco 300 g ou superior, laminação fosca. Arquivos em <em>cartoes/</em>, um por fundador.</li>
+    <li><strong>Crachá:</strong> PVC 54 × 86 mm com 2 mm de sangria, foto em preto e branco. Arquivos em <em>papelaria/</em>.</li>
+  </ul>
+  <span class="sec">Aplicações</span><span class="num">21</span>
+</section>
+
+<!-- 22 · Papelaria -->
+<section class="pg">
+  <p class="olho">Aplicações · papelaria</p>
+  <h1 class="titulo">Envelope, adesivo e papel timbrado.</h1>
+  <div class="cols" style="grid-template-columns:1.5fr 0.6fr 0.9fr;gap:6mm;align-items:start">
+    <div><img src="previas/envelope.png" alt="Envelope DL" style="width:100%;box-shadow:0 0.5mm 3mm rgba(0,0,0,0.15)"><p class="legenda">Envelope DL 220 × 110 mm. Faixa de azulejo na lateral direita.</p></div>
+    <div><img src="previas/adesivo.png" alt="Adesivo" style="width:100%;border-radius:50%"><p class="legenda">Adesivo redondo 50 mm (arquivo com 2 mm de sangria, faca redonda). Para lacre, notebook e brinde.</p></div>
+    <div><img src="previas/timbrado.png" alt="Papel timbrado" style="width:100%;box-shadow:0 0.5mm 3mm rgba(0,0,0,0.15)"><p class="legenda">Papel timbrado A4 para cartas e declarações.</p></div>
+  </div>
+  <span class="sec">Aplicações</span><span class="num">22</span>
+</section>
+
+<!-- 23 · Documentos -->
+<section class="pg">
+  <p class="olho">Aplicações · documentos (padrão de PDF)</p>
+  <h1 class="titulo">Proposta e relatório: capa de azulejo, miolo de papel.</h1>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr) 1.2fr;gap:5mm;align-items:start;margin-top:8mm">
+    <img src="previas/proposta-capa.png" alt="Capa da proposta" style="width:100%;box-shadow:0 0.5mm 3mm rgba(0,0,0,0.15)">
+    <img src="previas/proposta-miolo.png" alt="Miolo da proposta" style="width:100%;box-shadow:0 0.5mm 3mm rgba(0,0,0,0.15)">
+    <img src="previas/relatorio-miolo.png" alt="Miolo do relatório" style="width:100%;box-shadow:0 0.5mm 3mm rgba(0,0,0,0.15)">
+    <ul class="lista">
+      <li>A4 retrato, margens de 22 mm.</li>
+      <li>Capa: faixa de azulejo à esquerda, título grande, dados do cliente embaixo.</li>
+      <li>Miolo: cabeçalho com marca, rótulo da seção, título que já diz a conclusão.</li>
+      <li>Tabelas com linhas finas, números alinhados à direita.</li>
+      <li>Última página fecha com faixa de azulejo no pé.</li>
+    </ul>
+  </div>
+  <span class="sec">Aplicações</span><span class="num">23</span>
+</section>
+
+<!-- 24 · Apresentação -->
+<section class="pg">
+  <p class="olho">Aplicações · apresentação</p>
+  <h1 class="titulo">Cinco tipos de slide, 16:9.</h1>
+  <div class="cols c3" style="gap:5mm;margin-top:8mm">
+    <div><img src="previas/slide-capa.png" alt="Slide de capa" style="width:100%;border:0.3mm solid var(--linha)"><p class="legenda">Capa</p></div>
+    <div><img src="previas/slide-secao.png" alt="Slide de seção" style="width:100%"><p class="legenda">Abertura de seção</p></div>
+    <div><img src="previas/slide-conteudo.png" alt="Slide de conteúdo" style="width:100%;border:0.3mm solid var(--linha)"><p class="legenda">Conteúdo. Há também o slide de números e o de encerramento, em fundo tinta.</p></div>
+  </div>
+  <ul class="lista" style="margin-top:6mm;columns:2;column-gap:12mm"><li>Um assunto por slide, com a conclusão no título.</li><li>Texto de no mínimo 16 px no slide de 1280 × 720.</li><li>Marca pequena no canto inferior esquerdo e número da página à direita.</li><li>Arquivo: <em>apresentacao/apresentacao.pdf</em>. Modelo editável: <em>src/apresentacao.html</em>.</li></ul>
+  <span class="sec">Aplicações</span><span class="num">24</span>
+</section>
+
+<!-- 25 · Redes -->
+<section class="pg">
+  <p class="olho">Aplicações · redes sociais</p>
+  <h1 class="titulo">Avatar, capa, post e story.</h1>
+  <div class="cols" style="grid-template-columns:28mm 1fr 1fr 0.72fr;gap:5mm;align-items:start;margin-top:8mm">
+    <div><img src="previas/avatar-1080.png" alt="Avatar" style="width:100%;border-radius:50%"><p class="legenda">Avatar 1080 px (símbolo).</p></div>
+    <div><img src="previas/post-frase-1080x1350.png" alt="Post de frase" style="width:100%;border:0.3mm solid var(--linha)"><p class="legenda">Post de frase 1080 × 1350.</p></div>
+    <div><img src="previas/post-produto-1080x1350.png" alt="Post de produto" style="width:100%"><p class="legenda">Post de produto, com selo de endosso.</p></div>
+    <div><img src="previas/story-1080x1920.png" alt="Story" style="width:100%"><p class="legenda">Story 1080 × 1920. Topo e base livres para a interface do app.</p></div>
+  </div>
+  <img src="previas/capa-linkedin-1584x396.png" alt="Capa do LinkedIn" style="position:absolute;left:22mm;bottom:18mm;width:120mm;border:0.3mm solid var(--linha)">
+  <p class="legenda" style="position:absolute;left:147mm;bottom:20mm;max-width:60mm">Capa do LinkedIn 1584 × 396. O canto inferior esquerdo fica livre para a foto de perfil.</p>
+  <span class="sec">Aplicações</span><span class="num">25</span>
+</section>
+
+<!-- 26 · Assinatura -->
+<section class="pg">
+  <p class="olho">Aplicações · assinatura de e-mail</p>
+  <h1 class="titulo">Só texto, para nunca chegar quebrada.</h1>
+  <div class="cols c2" style="align-items:start">
+    <div class="box" style="padding:9mm">
+      <table cellpadding="0" cellspacing="0" style="font-family:var(--fonte);color:#2B2520;border-collapse:collapse"><tr>
+        <td style="padding:0 5mm 0 0;border-right:1mm solid #E0B03A;vertical-align:top"><div style="font-size:13pt;font-weight:800;letter-spacing:-0.02em">Enzo Ferraz</div><div style="font-size:7pt;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8A5F0A;padding-top:1mm">Fundador e CEO</div></td>
+        <td style="padding:0 0 0 5mm;font-size:9pt;line-height:1.55;vertical-align:top"><div style="font-size:11pt;font-weight:800"><span style="color:#E0B03A">&#x2B22;</span> timeLabs</div><div style="color:#6B6258">enzo@timelabs.com.br · (31) 99597-0472</div><div style="font-weight:600">timelabs.com.br</div></td>
+      </tr></table>
+    </div>
+    <ul class="lista">
+      <li>Sem imagem: muitos clientes de e-mail bloqueiam imagens e a assinatura chegaria com um quadrado vazio.</li>
+      <li>A fonte cai para Arial quando a Bricolage não está instalada. Está previsto.</li>
+      <li><strong>Para instalar no Gmail:</strong> abra <em>assinaturas/assinatura-seu-nome.html</em> no navegador, selecione tudo, copie e cole em Configurações › Geral › Assinatura.</li>
+    </ul>
+  </div>
+  <span class="sec">Aplicações</span><span class="num">26</span>
+</section>
+
+<!-- 27 · Arquivos -->
+<section class="pg" id="arquivos">
+  <p class="olho">Entrega · arquivos</p>
+  <h1 class="titulo">Onde está cada coisa, e como gerar de novo.</h1>
+  <div class="cols c2" style="gap:12mm">
+    <ul class="lista">
+      <li><strong>logo/</strong> marca, símbolo, endosso e azulejo em SVG; <strong>logo/png/</strong> em PNG.</li>
+      <li><strong>manual/</strong> este manual em PDF.</li>
+      <li><strong>documentos/</strong> proposta, relatório e papel timbrado.</li>
+      <li><strong>cartoes/</strong> cartão de visita de cada fundador.</li>
+      <li><strong>papelaria/</strong> crachás, envelope e adesivo.</li>
+      <li><strong>assinaturas/</strong> assinatura de e-mail de cada fundador.</li>
+      <li><strong>redes/</strong> avatar, capa do LinkedIn, posts e story.</li>
+      <li><strong>apresentacao/</strong> modelo de slides em PDF.</li>
+      <li><strong>fontes/</strong> Bricolage Grotesque e licença.</li>
+    </ul>
+    <div class="box">
+      <h2 class="subtitulo">Trocar um dado e gerar tudo de novo</h2>
+      <p class="texto" style="margin-top:3mm">Nomes, cargos, e-mails e telefones ficam num arquivo só: <strong>dados.json</strong>. Campo marcado "PREENCHER" sai destacado em amarelo nas peças.</p>
+      <p class="texto" style="margin-top:3mm">Depois de editar, rode na pasta <em>brand-book/v2</em>:</p>
+      <p style="font-family:ui-monospace,monospace;font-size:9pt;background:var(--tinta);color:var(--papel);border-radius:3mm;padding:3mm 4mm;margin:3mm 0 0">python3 src/gerar.py</p>
+      <p class="texto" style="margin-top:3mm">Os modelos ficam em <em>src/</em> como HTML: para mudar um texto de post ou slide, edite o arquivo e gere de novo.</p>
+    </div>
+  </div>
+  <span class="sec">Entrega</span><span class="num">27</span>
+</section>
+
+<!-- 28 · Contracapa -->
+<section class="pg capa">
+  <div class="esq">
+    <img src="../logo/timelabs-marca.svg" alt="TimeLabs" style="height:11mm;align-self:flex-start">
+    <h1 class="display" style="font-size:48pt">Devolvemos tempo. Por escrito.</h1>
+    <p class="texto">{{empresa.email}} · {{empresa.whatsapp}} · {{empresa.site}}<br><span class="suave">{{empresa.instagram}} · {{empresa.cidade}}</span></p>
+  </div>
+  <div class="az azulejo"></div>
+</section>
+
+<script>
+{
+  // Só na tela: reduz cada página para caber na largura da janela.
+  const ajustar = () => {
+    // a regra que usa --z só vale em @media screen, então o PDF não é afetado
+    const largura = 297 * 96 / 25.4; // 297 mm em px
+    const z = Math.min(1, (document.documentElement.clientWidth - 24) / largura);
+    document.documentElement.style.setProperty('--z', z.toFixed(4));
+  };
+  window.addEventListener('resize', ajustar);
+  ajustar();
+}
+</script>
+</body>
+</html>

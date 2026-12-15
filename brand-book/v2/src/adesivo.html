@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Adesivo redondo · TimeLabs</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Adesivo redondo de 50 mm + 2 mm de sangria = 54 × 54 mm. Pedir faca redonda de 50 mm. */
+@page { size: 54mm 54mm; margin: 0; }
+.adesivo { width: 54mm; height: 54mm; display: grid; place-items: center; background-size: 10mm 10mm; }
+.miolo { width: 33mm; height: 33mm; border-radius: 50%; background: var(--papel); display: grid; place-items: center; }
+.miolo img { width: 25mm; display: block; }
+</style></head>
+<body>
+  <section class="adesivo azulejo"><div class="miolo"><img src="../logo/timelabs-marca.svg" alt="TimeLabs"></div></section>
+</body></html>

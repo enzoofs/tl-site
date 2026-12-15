@@ -1,0 +1,10 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Story</title><link rel="stylesheet" href="base.css">
+<style>
+/* Story 1080 × 1920. Faixas de 250 px no topo e na base ficam sob a interface do app: só azulejo ali. */
+body{width:1080px;height:1920px;overflow:hidden;position:relative}
+.az{position:absolute;inset:0;background-size:135px 135px}
+.caixa{position:absolute;left:80px;right:80px;top:420px;bottom:420px;background:var(--papel);border-radius:44px;padding:88px 72px;display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:120px}
+.caixa img{height:56px;align-self:flex-start}
+</style></head>
+<body><div class="az azulejo"></div><div class="caixa"><img src="../logo/timelabs-marca.svg" alt="TimeLabs"><div><p class="olho" style="font-size:28px;margin-bottom:28px">Novo no blog</p><h1 class="display">Quanto custa uma tarefa repetida 40 vezes por dia?</h1></div><span class="botao" style="font-size:30px;align-self:flex-start">Leia em {{empresa.site}}</span></div></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Cartão de visita · {{pessoa.nome}}</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Cartão 90 × 50 mm + 3 mm de sangria em cada lado = 96 × 56 mm.
+   Área segura: 4 mm para dentro do corte (7 mm da borda do arquivo). */
+@page { size: 96mm 56mm; margin: 0; }
+.face { width: 96mm; height: 56mm; position: relative; overflow: hidden; page-break-after: always; }
+.frente { background: var(--papel); padding: 7mm 8mm; display: flex; flex-direction: column; justify-content: space-between; }
+.marca { height: 6.2mm; display: block; }
+.baixo { display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; }
+.nome { font-size: 15pt; }
+.cargo { font-size: 6.4pt; margin-top: 1.2mm; }
+.contatos { font-size: 7pt; line-height: 1.5; text-align: right; }
+.verso { display: grid; place-items: center; background-size: 11mm 11mm; }
+.caixa { background: var(--papel); border-radius: 3.5mm; padding: 4mm 6mm; }
+.caixa img { height: 7mm; display: block; }
+</style></head>
+<body>
+  <section class="face frente">
+    <img class="marca" src="../logo/timelabs-marca.svg" alt="TimeLabs">
+    <div class="baixo">
+      <div>
+        <p class="titulo nome">{{pessoa.nome}}</p>
+        <p class="olho cargo">{{pessoa.cargo}}</p>
+      </div>
+      <p class="texto contatos">{{pessoa.email}}<br>{{pessoa.telefone}}<br><strong>{{empresa.site}}</strong></p>
+    </div>
+  </section>
+  <section class="face verso azulejo">
+    <div class="caixa"><img src="../logo/timelabs-marca.svg" alt="TimeLabs"></div>
+  </section>
+</body></html>
