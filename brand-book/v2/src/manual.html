@@ -177,14 +177,15 @@ em { font-weight: 600; }
 <!-- 5 · A marca -->
 <section class="pg" id="logo">
   <p class="olho">Logo · a marca</p>
-  <h1 class="titulo">O pingo do i é um favo de mel.</h1>
+  <h1 class="titulo">Uma ampulheta dentro do favo.</h1>
   <div class="cols" style="grid-template-columns:1.6fr 1fr;align-items:stretch">
     <div class="palco box" style="height:110mm"><img src="../logo/timelabs-marca.svg" alt="TimeLabs" style="width:150mm"></div>
     <div>
       <ul class="lista">
         <li><strong>Escrita:</strong> "timeLabs", com o L maiúsculo. No texto corrido, o nome da empresa é "TimeLabs".</li>
         <li><strong>Letra:</strong> Bricolage Grotesque ExtraBold, largura condensada. Convertida em desenho: o arquivo não depende de fonte instalada.</li>
-        <li><strong>Hexágono:</strong> mel #E0B03A no lugar do pingo do i. É o único ponto de cor da marca.</li>
+        <li><strong>Símbolo:</strong> quatro peças formam um hexágono, e os vãos entre elas desenham a ampulheta. O mel que escorre é o tempo que a gente devolve.</li>
+        <li><strong>Cor:</strong> mel #E0B03A só dentro da ampulheta. O resto, pingo do i incluído, fica em tinta.</li>
         <li><strong>Nunca</strong> redigite o logo com a fonte. Use sempre os arquivos da pasta <em>logo/</em>.</li>
       </ul>
     </div>
@@ -207,10 +208,11 @@ em { font-weight: 600; }
     </div>
     <div>
       <div class="box" style="display:flex;align-items:flex-end;gap:12mm;height:80mm">
-        <div><img src="../logo/timelabs-marca.svg" alt="" style="width:20mm;display:block"><p class="legenda">20 mm impresso<br>96 px na tela</p></div>
-        <div><img src="../logo/timelabs-simbolo.svg" alt="" style="width:6mm;display:block"><p class="legenda">símbolo<br>6 mm · 16 px</p></div>
+        <div><img src="../logo/timelabs-marca.svg" alt="" style="width:26mm;display:block"><p class="legenda">26 mm impresso<br>120 px na tela</p></div>
+        <div><img src="../logo/timelabs-simbolo.svg" alt="" style="width:6mm;display:block"><p class="legenda">símbolo<br>6 mm · 48 px</p></div>
+        <div><img src="../logo/timelabs-favicon.svg" alt="" style="width:4.5mm;display:block"><p class="legenda">favicon<br>16 a 32 px</p></div>
       </div>
-      <p class="legenda">Abaixo de 20 mm (ou 96 px) de largura, use o símbolo no lugar da marca. O símbolo aguenta até 16 px, o tamanho de um favicon.</p>
+      <p class="legenda">Abaixo de 26 mm (ou 120 px) de largura, use o símbolo no lugar da marca. Em 32 px ou menos, use <em>timelabs-favicon.svg</em>: o mesmo desenho sem a onda, que some nesse tamanho.</p>
     </div>
   </div>
   <span class="sec">Logo</span><span class="num">6</span>
@@ -223,14 +225,14 @@ em { font-weight: 600; }
   <div class="cols c4" style="gap:5mm">
     <div><div class="palco" style="height:42mm;background:var(--papel);border:0.3mm solid var(--linha)"><img src="../logo/timelabs-marca.svg" alt="" style="width:50mm"></div><p class="legenda"><strong>Principal.</strong> Sobre papel, bege ou branco.</p></div>
     <div><div class="palco" style="height:42mm;background:var(--tinta)"><img src="../logo/timelabs-marca-clara.svg" alt="" style="width:50mm"></div><p class="legenda"><strong>Clara.</strong> Sobre tinta ou foto escura.</p></div>
-    <div><div class="palco" style="height:42mm;background:var(--mel)"><img src="../logo/timelabs-marca-mono-tinta.svg" alt="" style="width:50mm"></div><p class="legenda"><strong>Sobre mel.</strong> Tudo em tinta, hexágono incluído.</p></div>
+    <div><div class="palco" style="height:42mm;background:var(--mel)"><img src="../logo/timelabs-marca-sobre-mel.svg" alt="" style="width:50mm"></div><p class="legenda"><strong>Sobre mel.</strong> Nome em tinta, mel da ampulheta em papel.</p></div>
     <div><div class="palco" style="height:42mm;background:var(--branco);border:0.3mm solid var(--linha)"><img src="../logo/timelabs-marca-mono-tinta.svg" alt="" style="width:50mm"></div><p class="legenda"><strong>Uma cor.</strong> Carimbo, gravação, fax, nota fiscal.</p></div>
   </div>
   <div class="cols" style="grid-template-columns:auto auto auto 1fr;gap:6mm;align-items:center;margin-top:9mm">
     <img src="../logo/timelabs-simbolo.svg" alt="" style="width:26mm">
     <img src="../logo/timelabs-simbolo-claro.svg" alt="" style="width:26mm;border:0.3mm solid var(--linha);border-radius:5.7mm">
     <img src="../logo/timelabs-simbolo-mel.svg" alt="" style="width:26mm">
-    <p class="texto"><strong>Símbolo.</strong> O "i" da marca num quadrado de cantos arredondados. Para avatar de rede social, favicon, ícone de app e espaços pequenos. Nunca junto da marca completa na mesma peça.</p>
+    <p class="texto"><strong>Símbolo.</strong> A ampulheta sozinha, num quadrado de cantos arredondados ou solta (<em>timelabs-simbolo-solto.svg</em>). Para avatar, ícone de app, adesivo e espaços pequenos. Grande, pode abrir uma peça que a marca completa assina.</p>
   </div>
   <span class="sec">Logo</span><span class="num">7</span>
 </section>
@@ -243,7 +245,7 @@ em { font-weight: 600; }
     <div><div class="erro"><img src="../logo/timelabs-marca.svg" alt="" style="transform:scaleX(1.45)"></div><p class="legenda"><span class="nao">Não</span> esticar ou achatar.</p></div>
     <div><div class="erro"><img src="../logo/timelabs-marca.svg" alt="" style="transform:rotate(-12deg)"></div><p class="legenda"><span class="nao">Não</span> girar.</p></div>
     <div><div class="erro"><img src="../logo/timelabs-marca.svg" alt="" style="filter:hue-rotate(160deg) saturate(3)"></div><p class="legenda"><span class="nao">Não</span> trocar as cores.</p></div>
-    <div><div class="erro azulejo" style="background-size:12mm 12mm"><img src="../logo/timelabs-marca.svg" alt=""></div><p class="legenda"><span class="nao">Não</span> aplicar direto sobre o azulejo: use uma caixa de papel.</p></div>
+    <div><div class="erro" style="background:var(--tinta) var(--azulejo) 0 0/12mm 12mm"><img src="../logo/timelabs-marca.svg" alt=""></div><p class="legenda"><span class="nao">Não</span> aplicar direto sobre o azulejo: use uma caixa de papel.</p></div>
     <div><div class="erro"><img src="../logo/timelabs-marca.svg" alt="" style="filter:drop-shadow(1.2mm 1.2mm 0.6mm rgba(0,0,0,0.5))"></div><p class="legenda"><span class="nao">Não</span> pôr sombra, contorno ou brilho.</p></div>
     <div><div class="erro"><span style="font-family:Georgia,serif;font-size:22pt">TimeLabs</span></div><p class="legenda"><span class="nao">Não</span> redigitar com outra fonte.</p></div>
   </div>
@@ -376,7 +378,7 @@ em { font-weight: 600; }
     <ul class="lista">
       <li><strong>Onde:</strong> rodapé do site e do app, tela de login, final de vídeo, contracapa de material e página da loja de apps.</li>
       <li><strong>Tamanho:</strong> sempre menor que a marca do produto. Na tela, a palavra "timeLabs" com pelo menos 12 px de altura.</li>
-      <li><strong>Cor:</strong> versão em tinta sobre fundo claro e a clara sobre fundo escuro. O hexágono continua mel nas duas.</li>
+      <li><strong>Cor:</strong> versão em tinta sobre fundo claro e a clara sobre fundo escuro. O mel da ampulheta é igual nas duas.</li>
       <li><strong>Separado:</strong> nunca colado na marca do produto. Fica num canto próprio, com respiro.</li>
       <li><strong>O produto não herda</strong> o azulejo, o mel nem a Bricolage. A TimeLabs aparece só no selo.</li>
       <li><strong>Exceção:</strong> no Gerador de Conteúdo, o selo fica só na área do cliente (login e rodapé), nunca nos posts publicados.</li>
@@ -525,7 +527,7 @@ em { font-weight: 600; }
   <p class="olho">Aplicações · redes sociais</p>
   <h1 class="titulo">Avatar, capa, post e story.</h1>
   <div class="cols" style="grid-template-columns:28mm 1fr 1fr 0.72fr;gap:5mm;align-items:start;margin-top:8mm">
-    <div><img src="previas/avatar-1080.png" alt="Avatar" style="width:100%;border-radius:50%"><p class="legenda">Avatar 1080 px (símbolo).</p></div>
+    <div><img src="previas/avatar-1080.png" alt="Avatar" style="width:100%;border-radius:50%"><p class="legenda">Avatar 1080 px: tinta (padrão), mel e papel.</p></div>
     <div><img src="previas/post-frase-1080x1350.png" alt="Post de frase" style="width:100%;border:0.3mm solid var(--linha)"><p class="legenda">Post de frase 1080 × 1350.</p></div>
     <div><img src="previas/post-produto-1080x1350.png" alt="Post de produto" style="width:100%"><p class="legenda">Post de produto, com selo de endosso.</p></div>
     <div><img src="previas/story-1080x1920.png" alt="Story" style="width:100%"><p class="legenda">Story 1080 × 1920. Topo e base livres para a interface do app.</p></div>
@@ -543,7 +545,7 @@ em { font-weight: 600; }
     <div class="box" style="padding:9mm">
       <table cellpadding="0" cellspacing="0" style="font-family:var(--fonte);color:#2B2520;border-collapse:collapse"><tr>
         <td style="padding:0 5mm 0 0;border-right:1mm solid #E0B03A;vertical-align:top"><div style="font-size:13pt;font-weight:800;letter-spacing:-0.02em">Enzo Ferraz</div><div style="font-size:7pt;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#8A5F0A;padding-top:1mm">Fundador e CEO</div></td>
-        <td style="padding:0 0 0 5mm;font-size:9pt;line-height:1.55;vertical-align:top"><div style="font-size:11pt;font-weight:800"><span style="color:#E0B03A">&#x2B22;</span> timeLabs</div><div style="color:#6B6258">enzo@timelabs.com.br · (31) 99597-0472</div><div style="font-weight:600">timelabs.com.br</div></td>
+        <td style="padding:0 0 0 5mm;font-size:9pt;line-height:1.55;vertical-align:top"><div style="font-size:11pt;font-weight:800"><span style="color:#E0B03A">&#x2B23;</span> timeLabs</div><div style="color:#6B6258">enzo@timelabs.com.br · (31) 99597-0472</div><div style="font-weight:600">timelabs.com.br</div></td>
       </tr></table>
     </div>
     <ul class="lista">

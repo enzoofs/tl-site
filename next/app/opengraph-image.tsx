@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { MARCA } from "@/lib/marca";
 
 export const runtime = "nodejs";
 
@@ -16,6 +17,11 @@ const TINTA = "#2B2520";
 const TINTA_SUAVE = "#6B6258";
 const MEL = "#E0B03A";
 const MEL_ESCURO = "#8A5F0A";
+
+// Tamanho da logo: a altura sai da proporção do desenho oficial
+const [, , VB_LARGURA, VB_ALTURA] = MARCA.viewBox.split(" ").map(Number);
+const LOGO_LARGURA = 330;
+const LOGO_ALTURA = Math.round((LOGO_LARGURA * VB_ALTURA) / VB_LARGURA);
 
 // Faixa de azulejo: mesmo desenho de components/direcoes/azulejo.tsx,
 // desenhado ladrilho por ladrilho (sem <pattern>, mais seguro no gerador).
@@ -96,17 +102,12 @@ export default async function Image() {
             padding: "64px 72px 60px",
           }}
         >
-          {/* Marca: tımeLabs com o hexágono de mel no lugar do pingo do i */}
-          <div style={{ display: "flex", alignItems: "flex-end", fontSize: 52, fontWeight: 800, color: TINTA, lineHeight: 1 }}>
-            t
-            <span style={{ position: "relative", display: "flex" }}>
-              ı
-              <svg width="11" height="11" viewBox="0 0 20 20" style={{ position: "absolute", top: 2, left: 2 }}>
-                <polygon points="10,0 18.66,5 18.66,15 10,20 1.34,15 1.34,5" fill={MEL} />
-              </svg>
-            </span>
-            meLabs
-          </div>
+          {/* Logo oficial em contornos (lib/marca.ts) */}
+          <svg width={LOGO_LARGURA} height={LOGO_ALTURA} viewBox={MARCA.viewBox}>
+            <path d={MARCA.estrutura} fill={TINTA} />
+            <path d={MARCA.mel} fill={MEL} />
+            <path d={MARCA.nome} fill={TINTA} />
+          </svg>
 
           {/* Frase principal (a mesma da home) */}
           <div

@@ -32,8 +32,11 @@ PECAS = [
     ("relatorio.html", "documentos/relatorio-diagnostico.pdf", "pdf", 0, 0, False),
     ("apresentacao.html", "apresentacao/apresentacao.pdf", "pdf", 0, 0, False),
     ("avatar.html", "redes/avatar-1080.png", "png", 1080, 1080, False),
+    ("avatar-mel.html", "redes/avatar-mel-1080.png", "png", 1080, 1080, False),
+    ("avatar-papel.html", "redes/avatar-papel-1080.png", "png", 1080, 1080, False),
     ("capa-linkedin.html", "redes/capa-linkedin-1584x396.png", "png", 1584, 396, False),
     ("post-frase.html", "redes/post-frase-1080x1350.png", "png", 1080, 1350, False),
+    ("post-marca.html", "redes/post-marca-1080x1350.png", "png", 1080, 1350, False),
     ("post-produto.html", "redes/post-produto-1080x1350.png", "png", 1080, 1350, False),
     ("story.html", "redes/story-1080x1920.png", "png", 1080, 1920, False),
     # o manual vem por último: ele mostra prévias das outras peças
@@ -50,7 +53,9 @@ LOGOS_PNG = [
     ("timelabs-simbolo.svg", 1024, "timelabs-simbolo-1024.png"),
     ("timelabs-simbolo.svg", 512, "timelabs-simbolo-512.png"),
     ("timelabs-simbolo.svg", 180, "timelabs-simbolo-180.png"),
-    ("timelabs-simbolo.svg", 32, "timelabs-simbolo-32.png"),
+    ("timelabs-favicon.svg", 32, "timelabs-simbolo-32.png"),
+    ("timelabs-simbolo-solto.svg", 1024, "timelabs-simbolo-solto-1024.png"),
+    ("timelabs-simbolo-solto-claro.svg", 1024, "timelabs-simbolo-solto-claro-1024.png"),
     ("timelabs-simbolo-claro.svg", 1024, "timelabs-simbolo-claro-1024.png"),
     ("timelabs-simbolo-mel.svg", 1024, "timelabs-simbolo-mel-1024.png"),
 ]
