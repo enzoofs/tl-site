@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Marca } from "./marca";
 
 function FooterLink({
   href,
@@ -43,9 +44,11 @@ export function Footer() {
     >
       <div className="hex-frost-content">
         <div className="footer-row">
-          {/* Brand: wordmark + tagline */}
+          {/* Brand: logo + tagline */}
           <div className="footer-brand">
-            <span className="footer-wordmark">timelabs</span>
+            <span className="footer-marca" role="img" aria-label="TimeLabs">
+              <Marca className="footer-marca-desenho" />
+            </span>
             <span className="footer-tagline">Devolvemos tempo. Por escrito.</span>
           </div>
 
@@ -101,11 +104,13 @@ export function Footer() {
           flex-direction: column;
           gap: 2px;
         }
-        .footer-wordmark {
-          font-family: var(--font-display);
-          font-size: 22px;
-          line-height: 1;
-          color: var(--paper);
+        .footer-marca {
+          color: var(--paper-alt);
+        }
+        .footer-marca-desenho {
+          display: block;
+          width: auto;
+          height: 38px;
         }
         .footer-tagline {
           font-family: var(--font-italic);

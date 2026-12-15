@@ -112,7 +112,7 @@ export default function RootLayout({
               "@type": "Organization",
               name: "TimeLabs",
               url: "https://timelabs.com.br",
-              logo: "https://timelabs.com.br/assets/selo.svg",
+              logo: "https://timelabs.com.br/assets/timelabs-simbolo-512.png",
               description:
                 "Consultoria de IA e desenvolvimento de software sob encomenda. Devolvemos tempo ao seu negócio automatizando com IA e construindo o sistema que a operação precisa.",
               // Ajuda as IAs a não confundir a TimeLabs de BH com empresas de nome parecido

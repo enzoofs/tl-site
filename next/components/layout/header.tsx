@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LINK_AGENDAR } from "@/lib/contato";
+import { Marca } from "./marca";
 
 // Cabeçalho do site no visual B (dez/2026): o mesmo em todas as páginas,
 // inclusive na home. Sem JavaScript: no celular o menu é um <details>.
@@ -15,7 +16,7 @@ export function Header() {
   return (
     <header className="tl-nav">
       <Link href="/" className="tl-marca" aria-label="TimeLabs, página inicial">
-        tı<span className="tl-marca-ponto" aria-hidden="true" />meLabs
+        <Marca className="tl-marca-desenho" />
       </Link>
       <nav className="tl-menu" aria-label="Principal">
         {LINKS.map((l) => (
